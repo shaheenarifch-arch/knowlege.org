@@ -11,6 +11,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://knowlege.org";
 
 const paths: Array<{ href: string; tag: string; title: string; text: string }> = [
   { href: "/quran", tag: "Read", title: "The Qur'an", text: "Start with the source itself. Every guide on this site points back to the verses it relies on." },
+  { href: "/learning/seeking-knowledge", tag: "Method", title: "How to seek knowledge well", text: "How to study, check what you read online, memorise with regular revision and build a routine around the five prayers." },
   { href: "/research", tag: "Search", title: "Research Desk", text: "Search the Qur'an and the six major hadith collections for a word or topic, with the exact reference for every result." },
   { href: "/hadith", tag: "Browse", title: "Hadith Library", text: "Look up hadith by collection, book, chapter and number." },
   { href: "/knowledge-hub", tag: "Practice", title: "Knowledge Hub", text: "Guides to worship and daily life that show what the four schools agree on first, then where they differ." },
