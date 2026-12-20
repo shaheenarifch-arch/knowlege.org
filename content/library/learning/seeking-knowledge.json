@@ -1,0 +1,248 @@
+{
+  "slug": "seeking-knowledge",
+  "title": "How to Seek Knowledge Well: A Muslim's Guide to Learning, Checking Sources and Remembering",
+  "summary": "A practical guide to studying the deen and anything else worth knowing: setting a clear aim, choosing trustworthy teachers and books, checking what you read online, memorising with regular revision, and building a study routine around the five prayers.",
+  "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/74/University_of_Al_Qaraouiyine.jpg",
+    "alt": "The courtyard and minaret of al-Qarawiyyin mosque and university in Fez, Morocco, seen through a carved arch",
+    "width": 1080,
+    "height": 1143,
+    "author": "Abdel Hassouni",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_of_Al_Qaraouiyine.jpg"
+  },
+  "quickAnswer": "Begin with a sincere intention and a clear aim: what do you want to be able to understand, recite or do? Learn from a trustworthy teacher or a well-sourced book, one step at a time. Test yourself by recalling without looking, revise regularly instead of cramming, and check every claim you read online against its original source before you believe it or share it. Knowledge stays with you when you use it, revise it and act on it.",
+  "sections": [
+    {
+      "id": "why",
+      "heading": "Why seeking knowledge matters",
+      "paragraphs": [
+        "The first words revealed to the Prophet ﷺ began with a command to read, in the name of the Lord who created [Q 96:1-5]. Knowledge sits at the very start of the message, and the Qur'an keeps returning to it. It asks whether those who know are equal to those who do not [Q 39:9], says that God raises in rank those who believe and those given knowledge [Q 58:11], and teaches a short prayer every learner can make their own: \"My Lord, increase me in knowledge\" [Q 20:114].",
+        "The Prophet ﷺ described the reward in practical terms. Whoever sets out on a path seeking knowledge, God makes easy for them a path to Paradise [H muslim 2699]. He also said that when God wants good for a person, He gives them understanding of the religion [H tirmidhi 2645].",
+        "Today the problem is rarely a lack of material. Lectures, apps, short videos and AI answers about Islam are available in seconds. The harder task is knowing what to trust, learning in an order that makes sense, and remembering what you learned long enough to live by it. This guide is about those three things."
+      ]
+    },
+    {
+      "id": "intention",
+      "heading": "Start with intention and a clear aim",
+      "paragraphs": [
+        "Deeds are judged by their intentions, and each person receives what they intended [H bukhari 1]. Before a new course or book, it helps to say plainly to yourself why you are studying: to worship correctly, to understand the Qur'an you recite, to teach your children, or to answer your own questions honestly. A sincere intention also protects against studying only to win arguments or to appear learned.",
+        "Then turn the intention into an aim you can check. \"Learn about prayer\" is a wish. \"Be able to pray all five prayers correctly, knowing what I recite in each position and what breaks the prayer\" is an aim. It tells you what to study, in what order, and how you will know when you have arrived.",
+        "Good aims are small enough to finish. Some examples:"
+      ],
+      "points": [
+        "Understand the meaning of Surah al-Fatihah word by word, and explain it to a family member in two minutes.",
+        "Memorise the last ten surahs of the Qur'an with correct pronunciation, and keep them through regular revision.",
+        "Learn the steps of wudu and ghusl, and what breaks them, well enough to answer a new Muslim's questions.",
+        "Read one complete, well-sourced guide to zakah and work out your own zakah with a calculator, checking any doubts with a scholar."
+      ]
+    },
+    {
+      "id": "map",
+      "heading": "Map what you already know, and what you only think you know",
+      "paragraphs": [
+        "Everyone starts with something: things learned as a child, lines heard in Friday sermons, posts shared on social media. Some of it is sound, and some of it is half-remembered or simply wrong. Before you begin, take a page and write the topic in the middle. Around it, list what you can explain confidently, what you have heard of but could not explain, and what you do not know at all.",
+        "Then write down one or two things you were told that you have never checked. A common example is a saying everyone repeats as a hadith but nobody can give a reference for. Marking these early turns them into questions for your study, rather than assumptions you carry into it.",
+        "Come back to the page after a few weeks. Better questions are one of the clearest signs of progress. A beginner asks, \"What breaks wudu?\" A more advanced learner asks, \"Which of these points do the four schools agree on, and where do they differ, and why?\""
+      ]
+    },
+    {
+      "id": "teachers",
+      "heading": "Choose trustworthy teachers and sources",
+      "paragraphs": [
+        "Early Muslim scholars were famous for their care about where knowledge came from. Imam Muslim opens his Sahih with the words of Muhammad ibn Sirin: this knowledge is religion, so look carefully at whom you take your religion from. Abdullah ibn al-Mubarak said that the chain of narration (isnad) is part of the religion, and without it anyone could say whatever they liked. Both are recorded in the introduction to Sahih Muslim.",
+        "The Qur'an also tells those who do not know to ask the people of knowledge [Q 16:43]. In practice, this means learning from teachers whose own learning you can trace: who taught them, what they studied, and whether they are known and respected among scholars. A large following online is not the same thing as sound knowledge.",
+        "Match the source to the question. Some useful rules of thumb:"
+      ],
+      "points": [
+        "For the words of the Qur'an, go to the Mushaf itself or a reliable reading platform, and remember that any English rendering is a translation of meaning, not the Qur'an itself.",
+        "For a hadith, find it in a named collection with its number, and see how scholars have graded it.",
+        "For how to perform an act of worship, use a well-sourced guide that cites the Qur'an and Sunnah and shows where the schools agree and differ, such as the Knowledge Hub guides on this site.",
+        "For a ruling about your own situation, ask a qualified scholar or your local imam. A website, video or AI tool cannot give you a fatwa."
+      ]
+    },
+    {
+      "id": "order",
+      "heading": "Learn in a sensible order",
+      "paragraphs": [
+        "Traditional study moves from the essentials to the detailed: first what every Muslim needs for belief and worship, then deeper study of a subject, then its finer points and differences of opinion. Jumping straight to advanced debates without the basics usually leads to confusion, not knowledge.",
+        "A sensible order for most subjects is: an overview, then the core principles, then guided practice with a teacher or a worked example, then practice on your own, then review. For learning the prayer, that might mean reading an overview of the five daily prayers, then the conditions and pillars, then praying alongside someone who prays correctly, then praying alone while checking yourself, then revisiting the guide a week later.",
+        "Beware of hopping between resources. When one book or course becomes difficult, opening five more can feel productive while putting off the real work. Give one sound resource enough time to lay the foundation, and keep a \"later\" list for interesting side topics so they do not take over your study time."
+      ]
+    },
+    {
+      "id": "verify",
+      "heading": "Check before you believe or share",
+      "paragraphs": [
+        "The Qur'an commands believers who receive news from an unreliable source to verify it before acting on it, so that they do not harm people out of ignorance and later regret it [Q 49:6]. It also forbids following what one has no knowledge of, because hearing, sight and the heart will each be questioned [Q 17:36]. The Prophet ﷺ warned that it is enough of a sin for a person to pass on everything they hear [H abudawud 4992].",
+        "This is the heart of the hadith sciences. Scholars examined who narrated each report, whether each narrator was known to be truthful and accurate, whether they actually met the person they narrated from, and whether the wording matched other reliable reports. The same habits protect you online today. Before believing or forwarding a religious claim, ask:"
+      ],
+      "points": [
+        "Who is saying this, and how do they know?",
+        "Is there a reference: a Qur'an verse number, or a hadith collection and number?",
+        "Does the reference say what the post claims, when you open it yourself?",
+        "Has the wording been shortened, translated loosely, or taken out of its context?",
+        "Is the post pressing you to share urgently, or promising reward for forwarding it? Urgency is a reason to slow down, not speed up."
+      ]
+    },
+    {
+      "id": "viral",
+      "heading": "Worked example: checking a viral \"hadith\"",
+      "paragraphs": [
+        "Suppose a message arrives on a family group chat with a beautiful saying attributed to the Prophet ﷺ, and a line at the bottom: \"Share this with ten people and see what happens.\" There is no reference.",
+        "First, pause. The pressure to share is not evidence. Second, copy a distinctive phrase and search for it in the Research Desk on this site, which searches the six major hadith collections, or on sunnah.com. Third, if you find it, open the full report and read it in its context, and note the collection, the number and how it is graded. Fourth, if you cannot find it in any recognised collection, treat it as unverified, and say so kindly in the group rather than forwarding it.",
+        "Often the result is mixed: the meaning is true and supported elsewhere, but the exact wording is not a hadith. In that case you can share the verse or authentic hadith that carries the same meaning, with its reference. That is a gentler and more useful correction than simply saying \"this is fake\"."
+      ]
+    },
+    {
+      "id": "recall",
+      "heading": "Remember by recalling, not just rereading",
+      "paragraphs": [
+        "Rereading a page makes it feel familiar, but feeling familiar is not the same as being able to recall it. Learning sticks far better when you try to bring it back from memory: close the book and explain what you read, answer questions without looking, or recite a passage before checking it.",
+        "After reading a guide to wudu, for example, close it and write down the steps in order, then what breaks wudu, then check yourself against the guide and correct any mistakes. The correction matters. Recalling something wrongly again and again without checking can fix the mistake in place.",
+        "Mix the kinds of questions you ask yourself. \"What are the conditions of prayer?\" tests memory. \"Someone realises after praying that their clothing had a stain they had not noticed: what should they do, and what do the schools say?\" tests understanding, and shows you where you need to read more or ask a teacher."
+      ]
+    },
+    {
+      "id": "revision",
+      "heading": "Revise regularly: the lesson of muraja'ah",
+      "paragraphs": [
+        "Anyone who has memorised the Qur'an knows that new memorisation is only half the work. The other half is muraja'ah, regular revision of what has already been learned. Students of hifz typically revise yesterday's lesson, the past week's portion and older portions on a rolling cycle, because what is not revised slips away. Teachers adapt the exact pattern to each student.",
+        "The same principle works for every subject. Instead of one long session before you need something, return to it in short sessions spread over days and weeks: the next day, a few days later, and again a couple of weeks after that, stretching the gaps when you remember well and shortening them when you forget.",
+        "Flashcards can help for vocabulary, names, verse references and definitions. They are less useful for judgement, such as applying a principle to a new situation. Pair memory work with real use: reciting what you memorised in your prayers, explaining a guide to someone else, or working through a real case with a teacher."
+      ]
+    },
+    {
+      "id": "notes",
+      "heading": "Keep notes you can actually use",
+      "paragraphs": [
+        "Highlighting most of a book can create the feeling of learning without much of the substance. Useful notes are short and written in your own words: the question, the answer, the evidence with its exact reference, and one example or remaining doubt.",
+        "Keep references exact. Write \"Sahih Muslim 2699\" or \"Qur'an 49:6\", not \"there's a hadith somewhere\". Exact references let you check yourself later, let others check you, and stop half-remembered sayings from growing into misquotations.",
+        "Separate what a source says from your own thoughts about it. A simple way is two columns or two colours: one for what the text or teacher said, one for your questions and reflections. This keeps you honest when you later explain the topic to someone else."
+      ]
+    },
+    {
+      "id": "routine",
+      "heading": "Build a study routine around the five prayers",
+      "paragraphs": [
+        "A Muslim's day already has five fixed points. Many learners find it easier to attach short study sessions to them than to find a free hour that never comes. A routine might look like this:"
+      ],
+      "points": [
+        "After Fajr: 15 to 20 minutes of new Qur'an memorisation or recitation practice, while the mind is fresh.",
+        "After Dhuhr or during a lunch break: 10 minutes reviewing yesterday's notes or flashcards.",
+        "After Asr: read one short section of a book or guide.",
+        "After Maghrib: revise older memorisation (muraja'ah), or study together as a family.",
+        "After Isha: a quick check of what you learned today, and one question to ask a teacher or look up tomorrow."
+      ]
+    },
+    {
+      "id": "routine-2",
+      "heading": "Keeping the routine realistic",
+      "paragraphs": [
+        "You do not need every slot every day. Two or three short sessions done consistently are worth far more than an ambitious timetable abandoned after a week. Plan each session by its purpose, such as \"recite the new page to myself without looking\", rather than writing \"study\" and leaving it vague.",
+        "Once a week, look back. What can you now recite, explain or do that you could not before? Which mistakes keep coming back? Is a resource helping, or should you change it? A missed day is a reason to reschedule, not to give up."
+      ]
+    },
+    {
+      "id": "arabic",
+      "heading": "Worked example: learning Qur'anic Arabic step by step",
+      "paragraphs": [
+        "Many Muslims recite the Qur'an daily without understanding the words. A clear aim helps: \"Understand the meaning of the words in the surahs I recite in my prayers\".",
+        "A sensible path starts with the most common words, because a relatively small set of words covers a large share of the Qur'an's text. Learn them from the surahs you already recite, beginning with al-Fatihah and the short surahs, so every new word appears straight away in your prayers. Next, learn the basic patterns that build words from three-letter roots, which lets one root unlock several related words. Only then move to fuller grammar.",
+        "Use recall and regular revision as described above: test yourself on each word's meaning without looking, and revisit old words on a cycle. Ask a teacher to check your pronunciation and your understanding, because Arabic has many words whose meaning changes with context, and a translation alone can mislead."
+      ]
+    },
+    {
+      "id": "courses",
+      "heading": "Worked example: choosing an online Islamic course",
+      "paragraphs": [
+        "Suppose you are comparing two courses on the fiqh of worship. One has forty hours of video; the other has twelve hours plus weekly live sessions where students can ask questions and are tested. More hours do not mean more learning.",
+        "Before paying, ask: Who teaches it, and from whom did they learn? Which school of thought does it follow, and does it say so openly? Does it cite the Qur'an and Sunnah with exact references? Is there any way to ask questions or have your understanding checked? Can you see a sample lesson? What are the refund terms?",
+        "A course that teaches less, but with a qualified teacher, clear sources and a chance to be corrected, will usually serve you better than a long library of lectures you watch alone."
+      ]
+    },
+    {
+      "id": "ai",
+      "heading": "Using apps and AI tools carefully",
+      "paragraphs": [
+        "Apps can be excellent for recitation practice, vocabulary and finding verses. AI chat tools can explain a term or suggest study questions. But AI tools can also state things confidently that are wrong, mix up hadith, or invent references that do not exist.",
+        "Use them as a study helper, never as a source of religious rulings. If a tool gives you a verse or hadith, open the reference yourself on a reliable platform and confirm it says what the tool claimed. Ask the tool for questions to test yourself rather than answers to copy. For anything you will act on in your worship or your life, the final word belongs to the Qur'an, the Sunnah and qualified scholars."
+      ]
+    },
+    {
+      "id": "feedback",
+      "heading": "Feedback, teaching and asking questions",
+      "paragraphs": [
+        "Learning with a teacher has always been central to Islamic scholarship, because a teacher can hear what you recite, notice what you misunderstood and correct it before it settles. Praise is encouraging, but correction is what helps you improve. Ask specific questions: \"Did I pronounce this letter correctly?\" teaches you more than \"How was that?\"",
+        "Teaching someone else is also a powerful test. Explain a guide to a family member or a friend who is new to Islam, then ask them to explain it back. The questions you cannot answer become your next study list. There is no shame in saying \"I don't know, let me check\". It is a sign of honesty, and a good example to others."
+      ]
+    },
+    {
+      "id": "traps",
+      "heading": "Common traps, and how to get out of them",
+      "paragraphs": [
+        "None of these traps means a person lacks ability. They are normal responses to the flood of material available today."
+      ],
+      "points": [
+        "The endless-lecture trap: listening to talk after talk without ever testing yourself. Way out: after each lecture, write down three things you learned from memory.",
+        "The forwarding trap: sharing religious content before checking it. Way out: no reference, no forward.",
+        "The advanced-first trap: debating fine points of difference before learning the basics. Way out: master what every Muslim needs, then go deeper.",
+        "The cramming trap: studying hard before Ramadan or an exam, then forgetting it all. Way out: short, regular revision.",
+        "The lone-learner trap: never having your recitation or understanding checked. Way out: find a teacher, a study circle or a trusted, knowledgeable friend."
+      ]
+    },
+    {
+      "id": "plan",
+      "heading": "A 30-day plan to get started",
+      "paragraphs": [
+        "This is a sample plan, not a promise that a subject can be mastered in a month. Its purpose is to build a method you can keep for years."
+      ],
+      "points": [
+        "Week 1: set your intention and one clear aim. Map what you know. Choose one trustworthy teacher, course or guide.",
+        "Week 2: study in short daily sessions tied to the prayers. After each session, recall without looking and correct your mistakes. Keep short notes with exact references.",
+        "Week 3: put it into practice. Recite in your prayers what you memorised, explain a guide to someone, or check one viral claim properly. Ask a teacher one specific question.",
+        "Week 4: revise everything from the month, test yourself on your original aim, and write down what to study next."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is seeking knowledge only about religious subjects?",
+      "a": "The verses and hadith in this guide speak most directly about knowledge of the religion, which every Muslim needs for their belief and worship. Many scholars also counted beneficial worldly knowledge, such as medicine or trades that a community needs, as valuable. The study methods in this guide work for both."
+    },
+    {
+      "q": "How can I tell whether a hadith I see online is authentic?",
+      "a": "Look for the collection and hadith number, open it yourself on a reliable platform such as sunnah.com or the Research Desk on this site, and read it in context, including its grading. If you cannot find it in a recognised collection, treat it as unverified and do not share it as a hadith. The Prophet ﷺ warned against passing on everything one hears [H abudawud 4992]."
+    },
+    {
+      "q": "Can I learn Islam from videos and apps alone?",
+      "a": "They are useful for listening, practice and revision, but they cannot hear your recitation, correct your mistakes or answer your particular situation. Combine them with a qualified teacher, a study circle or your local mosque wherever you can."
+    },
+    {
+      "q": "How often should I revise what I have memorised?",
+      "a": "Regularly and in small amounts. Many hifz students revise recent lessons daily and older portions on a weekly or longer cycle. Your teacher can suggest a pattern that suits your memory and schedule; the key is that nothing goes too long without being revisited."
+    },
+    {
+      "q": "Can I ask an AI tool for a religious ruling?",
+      "a": "No. AI tools can make mistakes and invent references, and they cannot weigh your circumstances. Use them only as a study aid, check every reference they give, and take questions about your own situation to a qualified scholar or your local imam."
+    },
+    {
+      "q": "I have very little time. Where should I start?",
+      "a": "Choose one small aim, such as understanding al-Fatihah, and give it ten minutes after one prayer each day. A short session done consistently is worth more than a long one you rarely manage. Begin with the prayer of the learner: \"My Lord, increase me in knowledge\" [Q 20:114]."
+    },
+    {
+      "q": "Should I take notes by hand or on my phone?",
+      "a": "Either can work. What matters is that your notes are short, in your own words, and carry exact references so you can check them later. Choose the method you will actually keep using."
+    },
+    {
+      "q": "What if I find that something I believed for years is not authentic?",
+      "a": "That is part of learning, and it happens to sincere students everywhere. Thank God for the correction, adjust your belief or practice in line with the sound evidence, and if you are unsure, ask a scholar. Verifying what we hear is itself something the Qur'an commands [Q 49:6]."
+    }
+  ],
+  "furtherReading": [
+    { "name": "The Qur'an with translations (quran.com)", "url": "https://quran.com/" },
+    { "name": "Hadith collections with gradings (sunnah.com)", "url": "https://sunnah.com/" },
+    { "name": "Introduction to Sahih Muslim, on taking knowledge from reliable narrators (sunnah.com)", "url": "https://sunnah.com/muslim/introduction" }
+  ]
+}
