@@ -333,3 +333,4 @@
 .qtvnotice{max-width:960px;margin:12px auto 0;padding:10px 14px;border-left:4px solid var(--mint);background:#132a1f;border-radius:8px;color:var(--text);font-size:14px}
 .qtvabout{max-width:960px;margin:14px auto 0;color:var(--muted);font-size:14px}.qtvabout a{color:var(--mint);text-decoration:underline}.qtv .help{max-width:960px;margin-left:auto;margin-right:auto}
 @media(max-width:600px){.qtv{padding:40px 0}.qtvscreen{border-radius:12px;margin:0 -10px}.qtvbig{width:62px;height:62px;font-size:24px}}
+.qtvsound{position:absolute;right:12px;top:12px;z-index:2;padding:9px 14px;border:1px solid var(--mint);border-radius:999px;background:rgba(6,19,13,.88);color:#fff;font-size:14px;font-weight:700;cursor:pointer}.qtvsound:hover,.qtvsound:focus-visible{background:var(--mint);color:#06130d}
