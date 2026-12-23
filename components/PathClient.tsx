@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 /* ---------- progress, saved only in this browser ---------- */
 const KEY = "knowlege.path.v1";
 const EVT = "knowlege-path";
-const CONTACT = "shaheenarifch@gmail.com";
+const CONTACT = "agents@getservices.ai";
 
 function read(): string[] {
   try { const v = JSON.parse(localStorage.getItem(KEY) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; }

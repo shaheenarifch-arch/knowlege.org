@@ -1,11 +1,11 @@
 import Link from "next/link";
 export const metadata = { title: "Privacy Policy", description: "How Knowlege.org collects, uses and protects your information, including newsletter emails and research questions." };
-const EMAIL = "shaheenarifch@gmail.com";
+const EMAIL = "agents@getservices.ai";
 export default function Page() {
   return <main className="shell page legal">
     <span className="tag">Privacy</span>
     <h1>Privacy Policy</h1>
-    <p className="lead">Last updated: 29 October 2026</p>
+    <p className="lead">Last updated: 22 December 2026</p>
     <p>Knowlege.org ("we") collects as little personal information as possible. This policy explains what we collect, why, and the choices you have.</p>
     <h2>Information we collect</h2>
     <ul>
