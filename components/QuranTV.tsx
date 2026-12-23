@@ -24,13 +24,15 @@ type Channel = {
   id: string;
   /** A real still from the channel, shown before play. */
   thumb: string;
+  /** Live only: the stream's current video id, tried if the channel's live link fails. Streams restart now and then; update it from the channel's Live tab. */
+  liveVideo?: string;
   source: { name: string; url: string };
   about: string;
 };
 
 const TILAWAT: Channel = { key: "tilawat", label: "Tilawat", ar: "تلاوات", live: false, id: "PL2L3fSFvuWBXgwl9lcFqHwchccHYQC06x", thumb: "cS2WkR17z7g", source: QURAN_TV, about: "The best-known recitations by the Imams of Masjid al-Haram, Makkah (299 videos)." };
-const MAKKAH: Channel = { key: "makkah", label: "Makkah live", ar: "مكة مباشر", live: true, id: "UCos52azQNBgW63_9uDJoPDA", thumb: "5fAVDqiqzys", source: QURAN_TV, about: "Live from Masjid al-Haram, 24 hours a day, with Qur'an recitation between the prayers." };
-const MADINAH: Channel = { key: "madinah", label: "Madinah live", ar: "المدينة مباشر", live: true, id: "UCROKYPep-UuODNwyipe6JMw", thumb: "-mr6TD6YxR8", source: SUNNAH_TV, about: "Live from Masjid an-Nabawi, the Prophet's Mosque in Madinah." };
+const MAKKAH: Channel = { key: "makkah", label: "Makkah live", ar: "مكة مباشر", live: true, id: "UCos52azQNBgW63_9uDJoPDA", thumb: "IsJTAdC3-Jw", liveVideo: "IsJTAdC3-Jw", source: QURAN_TV, about: "Live from Masjid al-Haram, 24 hours a day, with Qur'an recitation between the prayers." };
+const MADINAH: Channel = { key: "madinah", label: "Madinah live", ar: "المدينة مباشر", live: true, id: "UCROKYPep-UuODNwyipe6JMw", thumb: "-mr6TD6YxR8", liveVideo: "-mr6TD6YxR8", source: SUNNAH_TV, about: "Live from Masjid an-Nabawi, the Prophet's Mosque in Madinah." };
 const DUAS: Channel = { key: "duas", label: "Duas", ar: "دعاء", live: false, id: "PL2L3fSFvuWBXnaEjS0OdkMVAwZ-XQu02O", thumb: "O3jgNgMnBIk", source: QURAN_TV, about: "Supplications (duas) recorded at Masjid al-Haram (94 videos)." };
 const TARAWEEH_REPLAY: Channel = { key: "taraweeh", label: "Taraweeh replay", ar: "التراويح", live: false, id: "PL2L3fSFvuWBU2XahLtNiYxgOST3YM_lA6", thumb: "8xhPODGSpQQ", source: QURAN_TV, about: "Isha and Taraweeh prayers from Masjid al-Haram, recorded last Ramadan (1447 AH)." };
 
@@ -41,10 +43,12 @@ function inRamadan(now: Date) {
   return now >= start && now < end;
 }
 
-function embedUrl(c: Channel, origin: string) {
-  const base = "https://www.youtube-nocookie.com/embed/";
-  const path = c.live ? `live_stream?channel=${c.id}` : `videoseries?list=${c.id}`;
-  return `${base}${path}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(origin)}`;
+/** attempt 0: the channel's live link (always the current stream); attempt 1: the stream's known video id. */
+function embedUrl(c: Channel, origin: string, attempt: number) {
+  const path = !c.live ? `https://www.youtube-nocookie.com/embed/videoseries?list=${c.id}&`
+    : attempt === 0 ? `https://www.youtube.com/embed/live_stream?channel=${c.id}&`
+    : `https://www.youtube-nocookie.com/embed/${c.liveVideo}?`;
+  return `${path}autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(origin)}`;
 }
 
 /* Minimal typing for the YouTube IFrame API, loaded only after a tap. */
@@ -71,6 +75,7 @@ export function QuranTV() {
   const [current, setCurrent] = useState<Channel>(TILAWAT);
   const [playing, setPlaying] = useState(false);
   const [notice, setNotice] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const frame = useRef<HTMLIFrameElement>(null);
   const player = useRef<YTPlayer | null>(null);
 
@@ -86,19 +91,23 @@ export function QuranTV() {
     let cancelled = false;
     const el = frame.current;
     const showing = current;
+    const tried = attempt;
     loadApi().then(YT => {
       if (cancelled) return;
       player.current = new YT.Player(el, { events: { onError: () => {
         if (showing.key === TILAWAT.key) return;
+        if (showing.live && showing.liveVideo && tried === 0) { setAttempt(1); return; }
+        setAttempt(0);
         setNotice(`${showing.label} isn't available right now${showing.live ? ", the live stream may be off air" : ""}, so recitations are playing instead.`);
         setCurrent(TILAWAT);
       } } });
     }).catch(() => {});
     return () => { cancelled = true; player.current = null; };
-  }, [playing, current]);
+  }, [playing, current, attempt]);
 
   function pick(c: Channel) {
     setNotice("");
+    setAttempt(0);
     setCurrent(c);
     setPlaying(true);
   }
@@ -118,7 +127,7 @@ export function QuranTV() {
 
       <div className="qtvscreen">
         {playing
-          ? <iframe ref={frame} key={current.key} src={embedUrl(current, origin)} title={`${label} — ${current.source.name}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
+          ? <iframe ref={frame} key={`${current.key}-${attempt}`} src={embedUrl(current, origin, attempt)} title={`${label} — ${current.source.name}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
           : <button type="button" className="qtvplay" onClick={() => setPlaying(true)} aria-label={`Play ${label}`}>
               <img src={`https://i.ytimg.com/vi/${current.thumb}/hqdefault.jpg`} alt={`${label}: a still from ${current.source.name}`} width="480" height="360" loading="lazy"/>
               <span className="qtvbig" aria-hidden="true">▶</span>
