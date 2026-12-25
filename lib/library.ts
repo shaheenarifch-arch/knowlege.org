@@ -107,14 +107,14 @@ export function split(text: string, locale: Locale = "en"): Array<string | Ref> 
   return out;
 }
 /** Every source a guide cites, in first-use order. */
-export function references(g: Guide): Ref[] {
+export function references(g: Guide, locale: Locale = "en"): Ref[] {
   const texts = [
     ...g.agreed.flatMap(s => [...s.paragraphs, ...(s.points ?? [])]),
     ...g.schools.flatMap(s => [s.hanafi, s.maliki, s.shafii, s.hanbali]),
     ...g.faqs.map(f => f.a),
   ];
   const seen = new Map<string, Ref>();
-  for (const t of texts) for (const m of t.matchAll(REF)) { const r = ref(m[1]); seen.set(r.url, r); }
+  for (const t of texts) for (const m of t.matchAll(REF)) { const r = ref(m[1], locale); seen.set(r.url, r); }
   return [...seen.values()];
 }
 export const plain = (text: string, locale: Locale = "en") => text.replace(REF, (_, t) => `(${ref(t, locale).label})`);

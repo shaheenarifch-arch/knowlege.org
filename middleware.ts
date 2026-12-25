@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LANG_COOKIE, isIntl, localHref, parsePath } from "./lib/i18n";
+import { LANG_COOKIE, isIntl, isTranslated, localHref, parsePath } from "./lib/i18n";
 
 /**
  * Automatic language on the translated pages.
@@ -14,7 +14,7 @@ const BOT = /bot|crawl|spider|slurp|preview|lighthouse|facebookexternalhit|whats
 
 export function middleware(req: NextRequest) {
   const { locale, path } = parsePath(req.nextUrl.pathname);
-  if (locale !== "en") return NextResponse.next();
+  if (locale !== "en" || !isTranslated(path)) return NextResponse.next();
 
   const chosen = req.cookies.get(LANG_COOKIE)?.value;
   let to = isIntl(chosen) ? chosen : null;
@@ -40,4 +40,4 @@ export function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/", "/prayer-times", "/new-to-islam", "/new-to-islam/:path*"] };
+export const config = { matcher: ["/", "/prayer-times", "/new-to-islam", "/new-to-islam/:path*", "/knowledge-hub/:path*"] };
