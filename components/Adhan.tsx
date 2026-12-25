@@ -29,7 +29,7 @@ export function Adhan() {
           {l.falah && <Link className="falahlink" href="/new-to-islam">New to Islam? Walk the Path to Success →</Link>}
         </li>)}
       </ol>
-      <p className="hint adhannote">This is the form most widely used today. Some schools say the opening "Allāhu akbar" twice (the Maliki school) or repeat the two testimonies quietly first (the Maliki and Shafi'i schools); all of these are authentic ways. Learn more in our <Link href="/knowledge-hub/salah">prayer guide</Link>.</p>
+      <p className="hint adhannote">The wording varies slightly between schools; see our <Link href="/knowledge-hub/salah">prayer guide</Link>.</p>
     </div>
   </section>;
 }

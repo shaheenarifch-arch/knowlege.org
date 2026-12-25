@@ -168,8 +168,7 @@ export function QuranTV() {
         </button>)}
       </div>
 
-      <p className="qtvabout">{current.about} Source: <a href={current.source.url} target="_blank" rel="noopener noreferrer">{current.source.name}</a>, an official channel of the Saudi Broadcasting Authority.</p>
-      <p className="help">The TV starts on its own without sound when you reach it; tap "Tap for sound" to hear it (browsers don't allow sound until you tap). Live streams come straight from the Haramain, so you hear the live prayer at prayer times, and the clock on screen is Makkah time (GMT+3). If a stream stays blank, it may be off air for a while: pick Tilawat or <a href={current.source.url} target="_blank" rel="noopener noreferrer">watch on YouTube</a>. Find your own <a href="#prayer-times">prayer times</a> below.</p>
+      <p className="qtvabout">{current.about}</p>
     </div>
   </section>;
 }

@@ -225,7 +225,7 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
           <time dateTime={calc.today[k].toISOString()}>{fmt(calc.today[k])}</time>
         </li>)}
       </ol>
-      <p className="hint">Sunrise is shown so you know when the time for Fajr ends; it is not a prayer.</p>
+      {!compact && <p className="hint">Sunrise is shown so you know when the time for Fajr ends; it is not a prayer.</p>}
 
       <div className="ptrow">
         <div className="qibla">
@@ -246,7 +246,7 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
             <span>Play the Adhan at each prayer time</span>
           </label>
           <button type="button" className="btn" onClick={test}>{playing ? "■ Stop" : "▶ Test the Adhan"}</button>
-          <small className="hint">Works while Knowlege.org is open in a browser tab (it can be in the background). Browsers do not allow websites to play sound once they are closed. {AUDIO.credit}, <a href={AUDIO.licenseUrl} target="_blank" rel="noopener noreferrer">{AUDIO.license}</a>, via <a href={AUDIO.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</small>
+          <small className="hint">{compact ? "Works while this tab is open. " : "Works while Knowlege.org is open in a browser tab (it can be in the background). Browsers do not allow websites to play sound once they are closed. "}{AUDIO.credit}, <a href={AUDIO.licenseUrl} target="_blank" rel="noopener noreferrer">{AUDIO.license}</a>, via <a href={AUDIO.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</small>
         </div>
       </div>
 
@@ -268,6 +268,6 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
     </>}
 
     {compact && <p className="ptmore"><Link href="/prayer-times">Full prayer times, Qibla and settings →</Link></p>}
-    <small className="hint">Your location stays in this browser and is never sent to Knowlege.org. City search and place names are looked up with <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> and <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. <Link href="/privacy">Privacy</Link></small>
+    {compact ? <small className="hint"><Link href="/prayer-times">How your location is used</Link></small> : <small className="hint">Your location stays in this browser and is never sent to Knowlege.org. City search and place names are looked up with <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> and <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. <Link href="/privacy">Privacy</Link></small>}
   </div>;
 }
