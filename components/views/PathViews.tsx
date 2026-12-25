@@ -159,7 +159,8 @@ export function PathFinishView({ locale = "en" }: { locale?: Locale }) {
     <div className="crumbs"><Link href={localHref(locale, "/")}>{t("Home")}</Link> {sep} <Link href={localHref(locale, "/new-to-islam")}>{t("New to Islam")}</Link> {sep} {t("Finish Line")}</div>
     <span className="tag">{t("Finish Line")}</span>
     <h1>{t("You walked the Path to Success")}</h1>
-    <p className="lead">{t("Whether you are a new Muslim, thinking about Islam, or simply curious, thank you for taking this journey. Your answers help us make the path clearer for the next person.")}</p>
+    <p className="bigthanks"><span aria-hidden="true">🤲</span> {t("Thank you so much for taking this journey")}</p>
+    <p className="lead">{t("Whether you are a new Muslim, thinking about Islam, or simply curious, your answers help us make the path clearer for the next person.")}</p>
     <FinishFeedback />
     <div className="notice" style={{ marginTop: 28 }}>
       <Rich locale={locale} text={t("Need to talk to someone now? The [Help Center](/help) lists support services, and most local mosques welcome visitors and have new-Muslim classes. You can also [contact us](/contact) directly. [Back to the path overview](/new-to-islam).")} />

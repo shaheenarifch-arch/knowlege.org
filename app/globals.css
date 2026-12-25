@@ -359,3 +359,5 @@
 @media(max-width:720px){.schools tbody th{width:auto}}
 /* Home page: Qur'an 96:1 above the Qur'an photo */
 .hero .heroverse{margin-top:34px}.hero .heroverse p{margin:4px auto;font-size:14px}.hero .heroverse .iqra{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:clamp(28px,4vw,38px);line-height:1.8;color:var(--mint)}.hero .heroverse .iqrameaning{color:var(--text);font-size:17px}.heroverse a{text-decoration:underline}
+/* New to Islam finish page: big thank-you */
+.bigthanks{display:flex;align-items:center;gap:16px;margin:18px 0;font-size:clamp(28px,4.6vw,44px);font-weight:800;line-height:1.3;color:var(--mint)}.bigthanks span{font-size:1.6em;line-height:1}
