@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = { title: "About", description: "About Knowlege.org: a free, source-transparent platform for Qur'anic learning, research, ethical reflection, charity and practical service." };
+export const metadata = { alternates: { canonical: "/about" }, title: "About", description: "About Knowlege.org: a free, source-transparent platform for Qur'anic learning, research, ethical reflection, charity and practical service." };
 export default function Page() {
   return <main className="shell page legal">
     <span className="tag">About</span>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = { title: "Terms of Use", description: "The terms for using Knowlege.org, including use of source texts, reflections, directories and the newsletter." };
+export const metadata = { alternates: { canonical: "/terms" }, title: "Terms of Use", description: "The terms for using Knowlege.org, including use of source texts, reflections, directories and the newsletter." };
 export default function Page() {
   return <main className="shell page legal">
     <span className="tag">Terms</span>

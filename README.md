@@ -44,3 +44,13 @@ Writers submit at [/write-for-us](https://knowlege.org/write-for-us) and track p
 5. Optional spam check: create a free [Turnstile widget](https://developers.cloudflare.com/turnstile/get-started/), add `NEXT_PUBLIC_TURNSTILE_SITE_KEY` to the build environment and `npx wrangler secret put TURNSTILE_SECRET_KEY`.
 
 Until step 2 is done, emails are skipped (and logged); writers still see every status on the status page.
+
+## Languages
+
+English is at the plain address; Urdu and Arabic are under `/ur` and `/ar` (home, prayer times, New to Islam).
+
+- Settings and links: `lib/i18n.ts`. Automatic language by browser and country: `middleware.ts` (search engines are never redirected).
+- Interface text: `content/i18n/ui.*.json`, keyed by the English sentence. If you change an English sentence, change its key too, or that line shows in English.
+- New to Islam text: `content/i18n/path.*.json`. Header and footer: `lib/i18n-chrome.ts`.
+- Qur'an verses in Urdu are Muhammad Junagarhi's published translation. Do not machine-translate verses or hadith.
+- Test on the real runtime with `npm run preview` (plain `wrangler dev` shows 404 on prebuilt pages).

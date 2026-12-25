@@ -1,11 +1,11 @@
 import Link from "next/link";
-export const metadata = { title: "Privacy Policy", description: "How Knowlege.org collects, uses and protects your information, including newsletter emails and research questions." };
+export const metadata = { alternates: { canonical: "/privacy" }, title: "Privacy Policy", description: "How Knowlege.org collects, uses and protects your information, including newsletter emails and research questions." };
 const EMAIL = "agents@getservices.ai";
 export default function Page() {
   return <main className="shell page legal">
     <span className="tag">Privacy</span>
     <h1>Privacy Policy</h1>
-    <p className="lead">Last updated: 22 December 2026</p>
+    <p className="lead">Last updated: 24 December 2026</p>
     <p>Knowlege.org ("we") collects as little personal information as possible. This policy explains what we collect, why, and the choices you have.</p>
     <h2>Information we collect</h2>
     <ul>
@@ -13,6 +13,7 @@ export default function Page() {
       <li><strong>Research Desk searches.</strong> Searches run in your browser. Your search words are sent directly to the public sources being searched (<a href="https://alquran.cloud/api" target="_blank" rel="noopener noreferrer">AlQuran Cloud</a> for the Qur'an, and <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsDelivr</a>, which serves the hadith collections), not stored by us.</li>
       <li><strong>AI research questions.</strong> If AI research is switched on in future, questions you submit are sent to our AI service to generate a cited answer. Please do not include personal details in questions.</li>
       <li><strong>Technical data.</strong> Our hosting provider (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>) processes standard request data such as IP address and browser type to deliver and protect the site.</li>
+      <li><strong>Language.</strong> On your first visit we choose a language from your browser settings and the country Cloudflare works out from your IP address; we do not store that country. If you pick a language in the menu, one small cookie named "lang" remembers it for a year. It is not used for tracking.</li>
     </ul>
     <p>We do not sell your information, show ads, or accept donations through this site. We do not use advertising or tracking cookies.</p>
     <h2>How we use it</h2>

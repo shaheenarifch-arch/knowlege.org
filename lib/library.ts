@@ -2,6 +2,7 @@
 // Each guide leads with what the four Sunni schools agree on; school-by-school
 // differences sit in "More detail and references". Text cites sources with
 // tokens: [Q 2:183] -> Qur'an 2:183 on quran.com, [H bukhari 1903] -> sunnah.com.
+import type { Locale } from "./i18n";
 import salah from "../content/library/guides/salah.json";
 import purity from "../content/library/guides/purity.json";
 import fasting from "../content/library/guides/fasting.json";
@@ -76,6 +77,8 @@ export const HUB_PHOTO: Photo = {
 };
 
 // ---- citations
+const COLLECTIONS_AR: Record<string, string> = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "جامع الترمذي" };
+const COLLECTIONS_UR: Record<string, string> = { bukhari: "صحیح بخاری", muslim: "صحیح مسلم", abudawud: "سنن ابی داؤد", tirmidhi: "جامع ترمذی" };
 const COLLECTIONS: Record<string, string> = {
   bukhari: "Sahih al-Bukhari", muslim: "Sahih Muslim", abudawud: "Sunan Abi Dawud",
   tirmidhi: "Jami' at-Tirmidhi", nasai: "Sunan an-Nasa'i", ibnmajah: "Sunan Ibn Majah",
@@ -83,21 +86,21 @@ const COLLECTIONS: Record<string, string> = {
 };
 export const REF = /\[(Q \d{1,3}:\d{1,3}(?:-\d{1,3})?|H [a-z]+ \d{1,5}[a-z]?)\]/g;
 export interface Ref { label: string; url: string }
-export function ref(token: string): Ref {
+export function ref(token: string, locale: Locale = "en"): Ref {
   if (token.startsWith("Q ")) {
     const v = token.slice(2);
     const [s, a] = v.split(":");
-    return { label: `Qur'an ${v}`, url: `https://quran.com/${s}/${a.split("-")[0]}` };
+    return { label: `${locale === "ar" ? "القرآن" : locale === "ur" ? "قرآن" : "Qur'an"} ${locale === "en" ? v : `\u2066${v}\u2069`}`, url: `https://quran.com/${s}/${a.split("-")[0]}` };
   }
   const [, c, n] = token.split(" ");
-  return { label: `${COLLECTIONS[c] ?? c} ${n}`, url: `https://sunnah.com/${c}:${n}` };
+  return { label: `${(locale === "ar" ? COLLECTIONS_AR[c] : locale === "ur" ? COLLECTIONS_UR[c] : undefined) ?? COLLECTIONS[c] ?? c} ${n}`, url: `https://sunnah.com/${c}:${n}` };
 }
-export function split(text: string): Array<string | Ref> {
+export function split(text: string, locale: Locale = "en"): Array<string | Ref> {
   const out: Array<string | Ref> = [];
   let last = 0;
   for (const m of text.matchAll(REF)) {
     if (m.index! > last) out.push(text.slice(last, m.index));
-    out.push(ref(m[1]));
+    out.push(ref(m[1], locale));
     last = m.index! + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
@@ -114,4 +117,4 @@ export function references(g: Guide): Ref[] {
   for (const t of texts) for (const m of t.matchAll(REF)) { const r = ref(m[1]); seen.set(r.url, r); }
   return [...seen.values()];
 }
-export const plain = (text: string) => text.replace(REF, (_, t) => `(${ref(t).label})`);
+export const plain = (text: string, locale: Locale = "en") => text.replace(REF, (_, t) => `(${ref(t, locale).label})`);

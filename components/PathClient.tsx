@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useI18n } from "./I18n";
+import { Rich } from "./Rich";
 
 /* ---------- progress, saved only in this browser ---------- */
 const KEY = "knowlege.path.v1";
@@ -37,6 +39,7 @@ function Bar({ pct, label }: { pct: number; label: string }) {
 
 /* ---------- hub: trail map ---------- */
 export function TrailMap({ items }: { items: TrailItem[] }) {
+  const { t, lh, fwd, locale } = useI18n();
   const [done, ready] = useDone();
   const count = items.filter(i => done.includes(i.slug)).length;
   const pct = Math.round((count / items.length) * 100);
@@ -44,29 +47,29 @@ export function TrailMap({ items }: { items: TrailItem[] }) {
   return <div className="trail">
     <div className="trailtop">
       <div>
-        <strong>{ready ? `${count} of ${items.length} milestones complete` : `${items.length} milestones`}</strong>
-        <Bar pct={ready ? pct : 0} label="Your progress on the Path to Success" />
-        <small className="hint">Progress is saved only in this browser, with no account. <Link href="/privacy">Privacy</Link></small>
+        <strong>{ready ? t("{count} of {n} milestones complete", { count, n: items.length }) : t("{n} milestones", { n: items.length })}</strong>
+        <Bar pct={ready ? pct : 0} label={t("Your progress on the Path to Success")} />
+        <small className="hint"><Rich locale={locale} text={t("Progress is saved only in this browser, with no account. [Privacy](/privacy)")} /></small>
       </div>
       <div className="actions">
         {next
-          ? <Link className="btn primary" href={`/new-to-islam/${next.slug}`}>{count ? "Continue where you left off" : "Start the path"} →</Link>
-          : <Link className="btn primary" href="/new-to-islam/finish">You finished! Share feedback →</Link>}
-        {count > 0 && <button className="btn" type="button" onClick={() => { if (confirm("Reset your progress on this device?")) save([]); }}>Reset</button>}
+          ? <Link className="btn primary" href={lh(`/new-to-islam/${next.slug}`)}>{count ? t("Continue where you left off") : t("Start the path")} {fwd}</Link>
+          : <Link className="btn primary" href={lh("/new-to-islam/finish")}>{t("You finished! Share feedback")} {fwd}</Link>}
+        {count > 0 && <button className="btn" type="button" onClick={() => { if (confirm(t("Reset your progress on this device?"))) save([]); }}>{t("Reset")}</button>}
       </div>
     </div>
     <ol className="steps">
       {items.map((m, i) => {
         const isDone = done.includes(m.slug);
         return <li key={m.slug} className={isDone ? "done" : next?.slug === m.slug ? "now" : ""}>
-          <Link href={`/new-to-islam/${m.slug}`}>
+          <Link href={lh(`/new-to-islam/${m.slug}`)}>
             <span className="dot" aria-hidden>{isDone ? "✓" : i}</span>
             <span><b>{m.title}</b><small>{m.short}</small></span>
           </Link>
         </li>;
       })}
       <li className={next ? "" : "now"}>
-        <Link href="/new-to-islam/finish"><span className="dot" aria-hidden>★</span><span><b>Finish Line: Your Questions and Feedback</b><small>Tell us what helped and what is still unclear</small></span></Link>
+        <Link href={lh("/new-to-islam/finish")}><span className="dot" aria-hidden>★</span><span><b>{t("Finish Line: Your Questions and Feedback")}</b><small>{t("Tell us what helped and what is still unclear")}</small></span></Link>
       </li>
     </ol>
   </div>;
@@ -74,46 +77,47 @@ export function TrailMap({ items }: { items: TrailItem[] }) {
 
 /* ---------- milestone page: sticky progress bar ---------- */
 export function StepBar({ items, current }: { items: TrailItem[]; current: number }) {
+  const { t, lh, fwd, back, rtl } = useI18n();
   const [done] = useDone();
   const router = useRouter();
   const pct = Math.round((items.filter(i => done.includes(i.slug)).length / items.length) * 100);
-  const prev = current > 0 ? { href: `/new-to-islam/${items[current - 1].slug}`, title: items[current - 1].title } : { href: "/new-to-islam", title: "Path overview" };
-  const next = items[current + 1] ? { href: `/new-to-islam/${items[current + 1].slug}`, title: items[current + 1].title } : { href: "/new-to-islam/finish", title: "Finish Line" };
+  const prev = current > 0 ? { href: lh(`/new-to-islam/${items[current - 1].slug}`), title: items[current - 1].title } : { href: lh("/new-to-islam"), title: t("Path overview") };
+  const next = items[current + 1] ? { href: lh(`/new-to-islam/${items[current + 1].slug}`), title: items[current + 1].title } : { href: lh("/new-to-islam/finish"), title: t("Finish Line") };
 
   // Keyboard ← → and a horizontal swipe on phones also move between milestones.
   useEffect(() => {
     const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typing(e.target)) return;
-      if (e.key === "ArrowRight") router.push(next.href);
-      if (e.key === "ArrowLeft") router.push(prev.href);
+      if (e.key === "ArrowRight") router.push(rtl ? prev.href : next.href);
+      if (e.key === "ArrowLeft") router.push(rtl ? next.href : prev.href);
     };
     let x = 0, y = 0;
     const start = (e: TouchEvent) => { x = e.touches[0].clientX; y = e.touches[0].clientY; };
     const end = (e: TouchEvent) => {
       if (typing(e.target)) return;
       const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
-      if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2) router.push(dx < 0 ? next.href : prev.href);
+      if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2) router.push((dx < 0) !== rtl ? next.href : prev.href);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("touchstart", start, { passive: true });
     window.addEventListener("touchend", end, { passive: true });
     return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("touchstart", start); window.removeEventListener("touchend", end); };
-  }, [router, prev.href, next.href]);
+  }, [router, prev.href, next.href, rtl]);
 
   return <>
-    <Link className="sidearrow left" href={prev.href} aria-label={`Previous: ${prev.title}`} title={`← ${prev.title}`}>‹</Link>
-    <Link className="sidearrow right" href={next.href} aria-label={`Next: ${next.title}`} title={`${next.title} →`}>›</Link>
+    <Link className={`sidearrow ${rtl ? "right" : "left"}`} href={prev.href} aria-label={t("Previous: {title}", { title: prev.title })} title={`${back} ${prev.title}`}>{rtl ? "›" : "‹"}</Link>
+    <Link className={`sidearrow ${rtl ? "left" : "right"}`} href={next.href} aria-label={t("Next: {title}", { title: next.title })} title={`${next.title} ${fwd}`}>{rtl ? "‹" : "›"}</Link>
     <div className="stepbar">
     <div className="shell">
       <div className="stepbarrow">
-        <Link className="arrowbtn" href={prev.href} aria-label={`Previous: ${prev.title}`} title={prev.title}>←</Link>
-        <span className="sbmid"><Link href="/new-to-islam">Path to Success</Link> · Milestone {current} of {items.length - 1} · {pct}% complete</span>
-        <Link className="arrowbtn" href={next.href} aria-label={`Next: ${next.title}`} title={next.title}>→</Link>
+        <Link className="arrowbtn" href={prev.href} aria-label={t("Previous: {title}", { title: prev.title })} title={prev.title}>{back}</Link>
+        <span className="sbmid"><Link href={lh("/new-to-islam")}>{t("Path to Success")}</Link> · {t("Milestone {i} of {n}", { i: current, n: items.length - 1 })} · {t("{pct}% complete", { pct })}</span>
+        <Link className="arrowbtn" href={next.href} aria-label={t("Next: {title}", { title: next.title })} title={next.title}>{fwd}</Link>
       </div>
-      <Bar pct={pct} label="Your progress on the Path to Success" />
-      <nav className="sdots" aria-label="Milestones">
-        {items.map((m, i) => <Link key={m.slug} href={`/new-to-islam/${m.slug}`} title={m.title}
+      <Bar pct={pct} label={t("Your progress on the Path to Success")} />
+      <nav className="sdots" aria-label={t("Milestones")}>
+        {items.map((m, i) => <Link key={m.slug} href={lh(`/new-to-islam/${m.slug}`)} title={m.title}
           className={`${done.includes(m.slug) ? "done" : ""} ${i === current ? "cur" : ""}`} aria-current={i === current ? "step" : undefined}>{done.includes(m.slug) ? "✓" : i}</Link>)}
       </nav>
     </div>
@@ -124,6 +128,7 @@ export function StepBar({ items, current }: { items: TrailItem[]; current: numbe
 /* ---------- checkpoint quiz + mark complete ---------- */
 export interface QuizItem { q: string; options: string[]; answer: number; why: string }
 export function Checkpoint({ slug, quiz, nextHref, nextLabel }: { slug: string; quiz: QuizItem[]; nextHref: string; nextLabel: string }) {
+  const { t, fwd } = useI18n();
   const [picked, setPicked] = useState<Array<number | null>>(quiz.map(() => null));
   const [done] = useDone();
   const router = useRouter();
@@ -131,8 +136,8 @@ export function Checkpoint({ slug, quiz, nextHref, nextLabel }: { slug: string; 
   const right = picked.filter((p, i) => p === quiz[i].answer).length;
   const finish = () => { const d = read(); if (!d.includes(slug)) save([...d, slug]); router.push(nextHref); };
   return <section className="checkpoint" aria-labelledby="cp">
-    <h2 id="cp">Checkpoint</h2>
-    <p className="hint">A quick check, not a test. Pick an answer to see the explanation.</p>
+    <h2 id="cp">{t("Checkpoint")}</h2>
+    <p className="hint">{t("A quick check, not a test. Pick an answer to see the explanation.")}</p>
     {quiz.map((item, qi) => <fieldset key={qi} className="qitem">
       <legend>{qi + 1}. {item.q}</legend>
       {item.options.map((o, oi) => {
@@ -141,14 +146,14 @@ export function Checkpoint({ slug, quiz, nextHref, nextLabel }: { slug: string; 
         return <button type="button" key={oi} className={`opt ${cls}`} disabled={p !== null}
           onClick={() => setPicked(prev => prev.map((v, k) => k === qi ? oi : v))}>{o}</button>;
       })}
-      {picked[qi] !== null && <p className="why">{picked[qi] === item.answer ? "Correct. " : "Not quite. "}{item.why}</p>}
+      {picked[qi] !== null && <p className="why">{picked[qi] === item.answer ? t("Correct.") : t("Not quite.")} {item.why}</p>}
     </fieldset>)}
     <div className="actions cpactions">
-      {answered && <p className="score">{right} of {quiz.length} correct{right === quiz.length ? ". Masha'Allah!" : ". Well done for finishing."}</p>}
+      {answered && <p className="score">{t("{right} of {n} correct", { right, n: quiz.length })}{right === quiz.length ? t(". Masha'Allah!") : t(". Well done for finishing.")}</p>}
       <button type="button" className="btn primary" onClick={finish} disabled={!answered}>
-        {done.includes(slug) ? "Continue" : "Mark complete"} → {nextLabel}
+        {done.includes(slug) ? t("Continue") : t("Mark complete")} {fwd} {nextLabel}
       </button>
-      {!answered && <small className="hint">Answer the questions above to continue.</small>}
+      {!answered && <small className="hint">{t("Answer the questions above to continue.")}</small>}
     </div>
   </section>;
 }
@@ -168,6 +173,7 @@ function mailto(subject: string, body: Payload) {
 }
 
 export function AskBox({ step, title }: { step: string; title: string }) {
+  const { t, locale } = useI18n();
   const [state, setState] = useState<"idle" | "sending" | "ok" | "fallback">("idle");
   const [mail, setMail] = useState("");
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -180,20 +186,21 @@ export function AskBox({ step, title }: { step: string; title: string }) {
     setState(r);
   }
   return <section className="askbox" aria-labelledby="ask">
-    <h2 id="ask">Questions or comments on this milestone?</h2>
-    <p className="hint">Ask anything that confused you, or tell us what to explain better. Include your email if you would like a reply. This is general learning support, not a religious ruling (fatwa); for personal situations ask a local imam or see the <Link href="/help">Help Center</Link>.</p>
-    {state === "ok" ? <p className="notice">JazakAllahu khayran, thank you. Your message reached us.</p>
-      : state === "fallback" ? <p className="notice">We could not save your message here. <a href={mail}>Send it by email instead</a>; it is already filled in.</p>
+    <h2 id="ask">{t("Questions or comments on this milestone?")}</h2>
+    <p className="hint"><Rich locale={locale} text={t("Ask anything that confused you, or tell us what to explain better. Include your email if you would like a reply. This is general learning support, not a religious ruling (fatwa); for personal situations ask a local imam or see the [Help Center](/help).")} /></p>
+    {state === "ok" ? <p className="notice">{t("JazakAllahu khayran, thank you. Your message reached us.")}</p>
+      : state === "fallback" ? <p className="notice">{t("We could not save your message here.")} <a href={mail}>{t("Send it by email instead")}</a>{t("; it is already filled in.")}</p>
       : <form onSubmit={onSubmit} className="fform">
-        <label>Your question or comment<textarea name="message" required minLength={3} maxLength={3000} rows={4} /></label>
-        <label>Email (optional, only to reply)<input name="email" type="email" maxLength={200} autoComplete="email" /></label>
+        <label>{t("Your question or comment")}<textarea name="message" required minLength={3} maxLength={3000} rows={4} /></label>
+        <label>{t("Email (optional, only to reply)")}<input name="email" type="email" maxLength={200} autoComplete="email" /></label>
         <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden />
-        <button className="btn primary" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send"}</button>
+        <button className="btn primary" disabled={state === "sending"}>{state === "sending" ? t("Sending…") : t("Send")}</button>
       </form>}
   </section>;
 }
 
 export function FinishFeedback() {
+  const { t, lh, locale } = useI18n();
   const [state, setState] = useState<"idle" | "sending" | "ok" | "fallback">("idle");
   const [mail, setMail] = useState("");
   const [done, ready] = useDone();
@@ -211,22 +218,22 @@ export function FinishFeedback() {
     if (r === "fallback") setMail(mailto("Path to Success feedback", body));
     setState(r);
   }
-  if (state === "ok") return <div className="notice finishok"><h2>JazakAllahu khayran!</h2><p>Your feedback reached us. If you asked for a reply or a mentor, we will write to you. Keep going, one small step at a time.</p><div className="actions"><Link className="btn primary" href="/newsletter">Get the Knowlege Letter</Link><Link className="btn" href="/knowledge-hub">Explore the Knowledge Hub</Link></div></div>;
-  if (state === "fallback") return <p className="notice">We could not save your feedback here. <a href={mail}>Send it by email instead</a>; it is already filled in.</p>;
+  if (state === "ok") return <div className="notice finishok"><h2>{t("JazakAllahu khayran!")}</h2><p>{t("Your feedback reached us. If you asked for a reply or a mentor, we will write to you. Keep going, one small step at a time.")}</p><div className="actions"><Link className="btn primary" href={lh("/newsletter")}>{t("Get the Knowlege Letter")}</Link><Link className="btn" href={lh("/knowledge-hub")}>{t("Explore the Knowledge Hub")}</Link></div></div>;
+  if (state === "fallback") return <p className="notice">{t("We could not save your feedback here.")} <a href={mail}>{t("Send it by email instead")}</a>{t("; it is already filled in.")}</p>;
   return <form onSubmit={onSubmit} className="fform finishform">
-    {ready && <p className="hint">You completed {done.length} of 12 milestones on this device.</p>}
-    <fieldset className="stars"><legend>How helpful was the Path to Success?</legend>
+    {ready && <p className="hint">{t("You completed {count} of 12 milestones on this device.", { count: done.length })}</p>}
+    <fieldset className="stars"><legend>{t("How helpful was the Path to Success?")}</legend>
       {[1, 2, 3, 4, 5].map(n => <label key={n}><input type="radio" name="rating" value={n} required /><span>{n}</span></label>)}
-      <small className="hint">1 = not helpful, 5 = very helpful</small>
+      <small className="hint">{t("1 = not helpful, 5 = very helpful")}</small>
     </fieldset>
-    <label>What helped you most?<textarea name="helped" rows={3} maxLength={2000} /></label>
-    <label>What is still unclear, or what should we add?<textarea name="unclear" rows={3} maxLength={2000} /></label>
-    <label>Any other question or comment<textarea name="message" rows={3} maxLength={3000} /></label>
-    <label className="check"><input type="checkbox" name="mentor" value="yes" /> I would like help finding a mentor or a local mosque</label>
-    <label>Your city and country (optional, to suggest a local mosque)<input name="location" maxLength={200} /></label>
-    <label>Email (optional, only to reply)<input name="email" type="email" maxLength={200} autoComplete="email" /></label>
+    <label>{t("What helped you most?")}<textarea name="helped" rows={3} maxLength={2000} /></label>
+    <label>{t("What is still unclear, or what should we add?")}<textarea name="unclear" rows={3} maxLength={2000} /></label>
+    <label>{t("Any other question or comment")}<textarea name="message" rows={3} maxLength={3000} /></label>
+    <label className="check"><input type="checkbox" name="mentor" value="yes" /> {t("I would like help finding a mentor or a local mosque")}</label>
+    <label>{t("Your city and country (optional, to suggest a local mosque)")}<input name="location" maxLength={200} /></label>
+    <label>{t("Email (optional, only to reply)")}<input name="email" type="email" maxLength={200} autoComplete="email" /></label>
     <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden />
-    <small className="hint">We use these answers only to reply to you and improve this path. See our <Link href="/privacy">Privacy Policy</Link>.</small>
-    <button className="btn primary" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send feedback"}</button>
+    <small className="hint"><Rich locale={locale} text={t("We use these answers only to reply to you and improve this path. See our [Privacy Policy](/privacy).")} /></small>
+    <button className="btn primary" disabled={state === "sending"}>{state === "sending" ? t("Sending…") : t("Send feedback")}</button>
   </form>;
 }
