@@ -12,9 +12,9 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const p = getPost((await params).slug);
   if (!p) return {};
-  // Editorial guides with a photo also get a canonical URL and a share image.
-  return { title: `${p.title} | KNOWLEGE.ORG`, description: p.summary,
-    ...(p.photo ? { alternates: { canonical: `/blog/${p.slug}` }, openGraph: { title: p.title, description: p.summary, type: "article", images: [p.photo.src] } } : {}) };
+  // Editorial guides with a photo also get their own share image.
+  return { title: p.title, description: p.summary, alternates: { canonical: `/blog/${p.slug}` },
+    ...(p.photo ? { openGraph: { title: p.title, description: p.summary, type: "article", images: [p.photo.src] } } : {}) };
 }
 
 export default async function Page({ params }: Props) {

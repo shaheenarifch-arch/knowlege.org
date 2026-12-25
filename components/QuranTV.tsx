@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "./I18n";
 
 /**
  * Home-page "Knowlege TV": official Saudi Broadcasting Authority YouTube channels.
@@ -72,6 +73,7 @@ function loadApi(): Promise<YTNamespace> {
 }
 
 export function QuranTV() {
+  const { t, locale } = useI18n();
   const [ramadan, setRamadan] = useState(false);
   const [current, setCurrent] = useState<Channel>(TILAWAT);
   const [playing, setPlaying] = useState(false);
@@ -119,12 +121,12 @@ export function QuranTV() {
         if (showing.key === TILAWAT.key) return;
         if (showing.live && showing.liveVideo && tried === 0) { setAttempt(1); return; }
         setAttempt(0);
-        setNotice(`${showing.label} isn't available right now${showing.live ? ", the live stream may be off air" : ""}, so recitations are playing instead.`);
+        setNotice(t(showing.live ? "{name} isn't available right now, the live stream may be off air, so recitations are playing instead." : "{name} isn't available right now, so recitations are playing instead.", { name: t(showing.label) }));
         setCurrent(TILAWAT);
       } } });
     }).catch(() => {});
     return () => { cancelled = true; player.current = null; };
-  }, [playing, current, attempt]);
+  }, [playing, current, attempt, t]);
 
   function pick(c: Channel) {
     setNotice("");
@@ -134,41 +136,41 @@ export function QuranTV() {
     setPlaying(true);
   }
 
-  const label = ramadan && current.key === MAKKAH.key ? "Live Taraweeh from Makkah" : current.label;
+  const label = ramadan && current.key === MAKKAH.key ? t("Live Taraweeh from Makkah") : t(current.label);
   const origin = typeof window === "undefined" ? "https://knowlege.org" : window.location.origin;
 
   return <section className="qtv" aria-labelledby="qtv-h" ref={section}>
     <div className="shell">
       <div className="qtvhead">
-        <span className="tag">{ramadan ? "Ramadan Mubarak" : "Knowlege TV"}</span>
-        <h2 id="qtv-h">{ramadan ? "Live Taraweeh from Makkah" : "Tilawat-e-Qur'an and live from the Haramain"}</h2>
+        <span className="tag">{ramadan ? t("Ramadan Mubarak") : t("Knowlege TV")}</span>
+        <h2 id="qtv-h">{ramadan ? t("Live Taraweeh from Makkah") : t("Tilawat-e-Qur'an and live from the Haramain")}</h2>
         <p>{ramadan
-          ? "Watch Isha and Taraweeh live from Masjid al-Haram every night of Ramadan, or replay last year's prayers."
-          : "Listen to the Imams of Masjid al-Haram recite the Qur'an, or watch live from Makkah and Madinah."}</p>
+          ? t("Watch Isha and Taraweeh live from Masjid al-Haram every night of Ramadan, or replay last year's prayers.")
+          : t("Listen to the Imams of Masjid al-Haram recite the Qur'an, or watch live from Makkah and Madinah.")}</p>
       </div>
 
       <div className="qtvscreen">
         {playing
           ? <iframe ref={frame} key={`${current.key}-${attempt}`} src={embedUrl(current, origin, attempt, loadMuted)} title={`${label} — ${current.source.name}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
-          : <button type="button" className="qtvplay" onClick={() => setPlaying(true)} aria-label={`Play ${label}`}>
-              <img src={`https://i.ytimg.com/vi/${current.thumb}/hqdefault.jpg`} alt={`${label}: a still from ${current.source.name}`} width="480" height="360" loading="lazy"/>
+          : <button type="button" className="qtvplay" onClick={() => setPlaying(true)} aria-label={t("Play {label}", { label })}>
+              <img src={`https://i.ytimg.com/vi/${current.thumb}/hqdefault.jpg`} alt={t("{label}: a still from {source}", { label, source: current.source.name })} width="480" height="360" loading="lazy"/>
               <span className="qtvbig" aria-hidden="true">▶</span>
-              <span className="qtvnow">{current.live && <span className="qtvlive">LIVE</span>}{label}</span>
+              <span className="qtvnow">{current.live && <span className="qtvlive">{t("LIVE")}</span>}{label}</span>
             </button>}
-        {playing && muted && <button type="button" className="qtvsound" onClick={soundOn}>🔊 Tap for sound</button>}
+        {playing && muted && <button type="button" className="qtvsound" onClick={soundOn}>{t("🔊 Tap for sound")}</button>}
       </div>
 
       {notice && <p className="qtvnotice" role="status">{notice}</p>}
 
-      <div className="qtvtabs" role="group" aria-label="Choose what to watch">
+      <div className="qtvtabs" role="group" aria-label={t("Choose what to watch")}>
         {channels.map(c => <button type="button" key={c.key} className={c.key === current.key ? "on" : ""} aria-pressed={c.key === current.key} onClick={() => pick(c)}>
           {c.live && <span className="qtvdot" aria-hidden="true"/>}
-          {ramadan && c.key === MAKKAH.key ? "Taraweeh live" : c.label}
-          <span className="ar" lang="ar">{c.ar}</span>
+          {ramadan && c.key === MAKKAH.key ? t("Taraweeh live") : t(c.label)}
+          {locale !== "ar" && <span className="ar" lang="ar">{c.ar}</span>}
         </button>)}
       </div>
 
-      <p className="qtvabout">{current.about}</p>
+      <p className="qtvabout">{t(current.about)}</p>
     </div>
   </section>;
 }

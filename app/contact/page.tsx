@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = { title: "Contact", description: "Contact Knowlege.org about source corrections, charity or help listings, the newsletter or privacy requests." };
+export const metadata = { alternates: { canonical: "/contact" }, title: "Contact", description: "Contact Knowlege.org about source corrections, charity or help listings, the newsletter or privacy requests." };
 const EMAIL = "agents@getservices.ai";
 export default function Page() {
   return <main className="shell page legal">

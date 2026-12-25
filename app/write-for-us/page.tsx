@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { GuestPostForm } from "../../components/GuestPostForm";
 
-export const metadata = {
+export const metadata = { alternates: { canonical: "/write-for-us" },
   title: "Write for Us: Guest Posts",
   description: "Share beneficial knowledge on Knowlege.org. Read the guest post guidelines, submit your article, and track its review status.",
 };

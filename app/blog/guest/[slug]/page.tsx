@@ -7,7 +7,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const p = await getPublishedBySlug((await params).slug);
-  return p ? { title: `${p.title} | KNOWLEGE.ORG`, description: p.summary } : {};
+  return p ? { title: p.title, description: p.summary, alternates: { canonical: `/blog/guest/${p.slug}` } } : {};
 }
 
 export default async function Page({ params }: Props) {

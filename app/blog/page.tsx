@@ -4,7 +4,7 @@ import { getPublished } from "../../lib/guest-posts";
 
 export const dynamic = "force-dynamic"; // guest posts are published from the database
 
-export const metadata = { title: "Weekly Qur'an Reflections", description: "A weekly reflection on a Qur'anic theme, with verses and hadith from the six major collections, each cited and linked to its source." };
+export const metadata = { alternates: { canonical: "/blog" }, title: "Weekly Qur'an Reflections", description: "A weekly reflection on a Qur'anic theme, with verses and hadith from the six major collections, each cited and linked to its source." };
 
 export default async function Page() {
   const guests = await getPublished();
