@@ -32,10 +32,10 @@ type Channel = {
   about: string;
 };
 
-const TILAWAT: Channel = { key: "tilawat", label: "Tilawat", ar: "تلاوات", live: false, id: "PL2L3fSFvuWBXgwl9lcFqHwchccHYQC06x", thumb: "cS2WkR17z7g", source: QURAN_TV, about: "The best-known recitations by the Imams of Masjid al-Haram, Makkah (299 videos)." };
+const TILAWAT: Channel = { key: "tilawat", label: "Tilawat", ar: "تلاوات", live: false, id: "PL2L3fSFvuWBXgwl9lcFqHwchccHYQC06x", thumb: "cS2WkR17z7g", source: QURAN_TV, about: "The best-known recitations by the Imams of Masjid al-Haram, Makkah." };
 const MAKKAH: Channel = { key: "makkah", label: "Makkah live", ar: "مكة مباشر", live: true, id: "UCos52azQNBgW63_9uDJoPDA", thumb: "IsJTAdC3-Jw", liveVideo: "IsJTAdC3-Jw", source: QURAN_TV, about: "Live from Masjid al-Haram, 24 hours a day, with Qur'an recitation between the prayers." };
 const MADINAH: Channel = { key: "madinah", label: "Madinah live", ar: "المدينة مباشر", live: true, id: "UCROKYPep-UuODNwyipe6JMw", thumb: "-mr6TD6YxR8", liveVideo: "-mr6TD6YxR8", source: SUNNAH_TV, about: "Live from Masjid an-Nabawi, the Prophet's Mosque in Madinah." };
-const DUAS: Channel = { key: "duas", label: "Duas", ar: "دعاء", live: false, id: "PL2L3fSFvuWBXnaEjS0OdkMVAwZ-XQu02O", thumb: "O3jgNgMnBIk", source: QURAN_TV, about: "Supplications (duas) recorded at Masjid al-Haram (94 videos)." };
+const DUAS: Channel = { key: "duas", label: "Duas", ar: "دعاء", live: false, id: "PL2L3fSFvuWBXnaEjS0OdkMVAwZ-XQu02O", thumb: "O3jgNgMnBIk", source: QURAN_TV, about: "Supplications (duas) recorded at Masjid al-Haram." };
 const TARAWEEH_REPLAY: Channel = { key: "taraweeh", label: "Taraweeh replay", ar: "التراويح", live: false, id: "PL2L3fSFvuWBU2XahLtNiYxgOST3YM_lA6", thumb: "8xhPODGSpQQ", source: QURAN_TV, about: "Isha and Taraweeh prayers from Masjid al-Haram, recorded last Ramadan (1447 AH)." };
 
 function inRamadan(now: Date) {

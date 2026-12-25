@@ -24,6 +24,12 @@ export function HomeView({ locale = "en" }: { locale?: Locale }) {
       <h1>{t("Serving the Humanity")}</h1>
       <p>{t("Qur'anic learning, research, ethical reflection, charity and practical service in one source-transparent platform.")}</p>
       <div className="actions"><Link className="btn primary" href={lh("/research")}>{t("Open Research Desk")}</Link><Link className="btn" href={lh("/charity")}>{t("Serve Communities")}</Link></div>
+      <div className="heroverse">
+        <p className="iqra" lang="ar" dir="rtl">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</p>
+        {locale === "en" && <p><em>Iqra bismi rabbika alladhi khalaq</em></p>}
+        {locale !== "ar" && <p className="iqrameaning">{t("Read in the name of your Lord who created")}</p>}
+        <p>{t("The first verse revealed to the Prophet Muhammad ﷺ, brought by the angel Jibril (Gabriel)")} · <a href="https://quran.com/96/1" target="_blank" rel="noopener noreferrer">{t("Qur'an 96:1")}</a> · <a href="https://sunnah.com/bukhari:3" target="_blank" rel="noopener noreferrer">{t("Sahih al-Bukhari 3")}</a></p>
+      </div>
       <figure className="heroimg"><img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=1600&q=80&auto=format&fit=crop" alt={t("The Holy Qur'an with an ornate gold cover resting on sand in warm sunlight")} width="1600" height="1067" /></figure>
     </div></section>
     <section className="guidance"><div className="shell">

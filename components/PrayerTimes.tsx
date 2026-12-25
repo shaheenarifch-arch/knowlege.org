@@ -190,6 +190,8 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
 
   const tz = s.loc?.tz;
   const fmt = (d: Date) => new Intl.DateTimeFormat(locale === "en" ? undefined : `${locale}-u-nu-latn`, { hour: "numeric", minute: "2-digit", timeZone: tz }).format(d);
+  // Time zone of the chosen place, e.g. "Eastern Time" (localised by the browser).
+  const zone = new Intl.DateTimeFormat(locale === "en" ? "en-US" : locale, { timeZone: tz, timeZoneName: "longGeneric" }).formatToParts(now).find(x => x.type === "timeZoneName")?.value;
   const left = next ? Math.max(0, next.at.getTime() - now) : 0;
   const hh = Math.floor(left / 3600000), mm = Math.floor((left % 3600000) / 60000);
   const arrow = calc ? (heading === null ? calc.qibla : calc.qibla - heading) : 0;
@@ -217,6 +219,7 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
     {status && <p className="hint ptstatus" role="status">{status}</p>}
 
     {calc && next && <>
+      {zone && <p className="ptzone">🕒 {zone}</p>}
       <div className="ptnext" aria-live="polite">
         <span>{t("Next:")} <b>{t(NAMES.find(n => n[0] === next.key)![1])}</b> {t("at")} {fmt(next.at)}</span>
         <span className="ptcount">{hh > 0 ? t("in {hh} h {mm} min", { hh, mm }) : t("in {mm} min", { mm })}</span>
