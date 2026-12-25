@@ -356,3 +356,5 @@
 .partof a{text-decoration:underline}
 .intl .toc ol{padding-left:0;padding-right:20px}.intl :is(.refs,.prose ul){padding-left:0;padding-right:24px}.intl :is(.schools th,.schools td){text-align:right}
 @media(max-width:720px){.schools tbody th{width:auto}}
+/* Footer: Qur'an 96:1 */
+.footiqra{text-align:center;padding-bottom:26px}.footiqra p{margin:4px 0}.footiqra .iqra{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:clamp(28px,4vw,38px);line-height:1.8;color:var(--mint)}.footiqra .iqrameaning{color:var(--text);font-size:17px}.footiqra a{text-decoration:underline}
