@@ -47,7 +47,7 @@ Until step 2 is done, emails are skipped (and logged); writers still see every s
 
 ## Languages
 
-English is at the plain address; Urdu and Arabic are under `/ur` and `/ar` (home, prayer times, New to Islam).
+English is at the plain address; Urdu and Arabic are under `/ur` and `/ar` (home, prayer times, New to Islam, and the Knowledge Hub guides listed in `HUB_TRANSLATED`).
 
 - Settings and links: `lib/i18n.ts`. Automatic language by browser and country: `middleware.ts` (search engines are never redirected).
 - Interface text: `content/i18n/ui.*.json`, keyed by the English sentence. If you change an English sentence, change its key too, or that line shows in English.

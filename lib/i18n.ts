@@ -17,7 +17,9 @@ export function parsePath(pathname: string): { locale: Locale; path: string } {
 }
 
 const TRANSLATED = /^\/($|prayer-times$|new-to-islam($|\/))/;
-export const isTranslated = (path: string) => TRANSLATED.test(path);
+/** Knowledge Hub guides with Urdu and Arabic text in content/i18n/guides. */
+export const HUB_TRANSLATED = ["fasting"];
+export const isTranslated = (path: string) => TRANSLATED.test(path) || HUB_TRANSLATED.some(g => path === `/knowledge-hub/${g}`);
 
 /** Link for a language: translated pages keep the visitor's language, the rest open in English. */
 export function localHref(locale: Locale, href: string): string {

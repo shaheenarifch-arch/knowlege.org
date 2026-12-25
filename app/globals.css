@@ -353,3 +353,6 @@
 .intl :is(.falahline,em,blockquote){font-style:normal}.intl .falahcall .ar{text-align:center}
 /* Side margin for inner pages on phones and narrow windows (.page had none) */
 @media(max-width:1244px){.shell.page{padding-left:22px;padding-right:22px}}
+.partof a{text-decoration:underline}
+.intl .toc ol{padding-left:0;padding-right:20px}.intl :is(.refs,.prose ul){padding-left:0;padding-right:24px}.intl :is(.schools th,.schools td){text-align:right}
+@media(max-width:720px){.schools tbody th{width:auto}}
