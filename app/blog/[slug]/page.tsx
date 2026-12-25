@@ -54,8 +54,8 @@ export default async function Page({ params }: Props) {
       <div className="grid srcgrid">{p.ayahs.map(a => <div className="card srccard" id={anchor(a.id)} key={a.id}>
         <h3>Surah {a.surah} ({a.surahNumber}:{a.ayah})</h3>
         <div className="srctext" tabIndex={0} role="group" aria-label={`Qur'an ${a.ref}, full text`}>
-          <p dir="rtl" lang="ar">{a.arabic}</p>
           <p>{a.english}</p>
+          <p dir="rtl" lang="ar">{a.arabic}</p>
           <p><small>Translation: {p.translation}.</small></p>
         </div>
         <p className="srclink"><small><a className="stretch" href={a.url} target="_blank" rel="noopener noreferrer">Read on quran.com →</a></small></p>
@@ -67,8 +67,8 @@ export default async function Page({ params }: Props) {
         <h3>{h.book} {h.number}</h3>
         <div className="srctext" tabIndex={0} role="group" aria-label={`${h.book} ${h.number}, full text`}>
         {h.section && <p><small>{h.section}</small></p>}
-        {h.arabic && <p dir="rtl" lang="ar">{h.arabic}</p>}
         <p>{h.english}</p>
+        {h.arabic && <p dir="rtl" lang="ar">{h.arabic}</p>}
         {h.grades.length > 0 && <p><small>Grading: {h.grades.map(g => `${g.grade} (${g.name})`).join("; ")}</small></p>}
         <p><small>Text: {p.hadithSource}</small></p>
         </div>
