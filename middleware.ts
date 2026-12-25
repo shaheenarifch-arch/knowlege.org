@@ -18,15 +18,21 @@ export function middleware(req: NextRequest) {
 
   const chosen = req.cookies.get(LANG_COOKIE)?.value;
   let to = isIntl(chosen) ? chosen : null;
+  let country = "";
   if (!chosen) {
     const browser = req.headers.get("accept-language")?.trim().slice(0, 2).toLowerCase();
     if (!browser || BOT.test(req.headers.get("user-agent") ?? "")) return NextResponse.next();
     // Someone who just chose English on a translated page, with cookies blocked, stays in English.
     try { const from = new URL(req.headers.get("referer") ?? ""); if (from.host === req.nextUrl.host && parsePath(from.pathname).locale !== "en") return NextResponse.next(); } catch { /* no referer */ }
-    const region = REGION[(req.headers.get("cf-ipcountry") ?? "").toUpperCase()] ?? null;
-    to = isIntl(browser) ? browser : browser === "en" ? region : null;
+    // Cloudflare's country: its own header when switched on for the zone, else the one OpenNext fills from request.cf.
+    country = (req.headers.get("cf-ipcountry") ?? req.headers.get("x-open-next-country") ?? req.headers.get("x-vercel-ip-country") ?? "").toUpperCase();
+    to = isIntl(browser) ? browser : browser === "en" ? REGION[country] ?? null : null;
   }
-  if (!to) return NextResponse.next();
+  if (!to) {
+    const res = NextResponse.next();
+    if (country) res.headers.set("x-region", country); // to check in the browser that region detection works
+    return res;
+  }
   const url = req.nextUrl.clone();
   url.pathname = localHref(to, path);
   const res = NextResponse.redirect(url, 307);
