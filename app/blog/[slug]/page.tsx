@@ -51,22 +51,28 @@ export default async function Page({ params }: Props) {
     </article>
     <section className="section">
       <h2>Qur'an verses</h2>
-      <div className="grid">{p.ayahs.map(a => <div className="card" id={anchor(a.id)} key={a.id}>
+      <div className="grid srcgrid">{p.ayahs.map(a => <div className="card srccard" id={anchor(a.id)} key={a.id}>
         <h3>Surah {a.surah} ({a.surahNumber}:{a.ayah})</h3>
-        <p dir="rtl" lang="ar" style={{ fontSize: "1.4em", lineHeight: 1.9 }}>{a.arabic}</p>
-        <p>{a.english}</p>
-        <p><small>Translation: {p.translation}. <a className="stretch" href={a.url} target="_blank" rel="noopener noreferrer">Read on quran.com</a></small></p>
+        <div className="srctext" tabIndex={0} role="group" aria-label={`Qur'an ${a.ref}, full text`}>
+          <p dir="rtl" lang="ar">{a.arabic}</p>
+          <p>{a.english}</p>
+          <p><small>Translation: {p.translation}.</small></p>
+        </div>
+        <p className="srclink"><small><a className="stretch" href={a.url} target="_blank" rel="noopener noreferrer">Read on quran.com →</a></small></p>
       </div>)}</div>
     </section>
     {p.hadiths.length > 0 && <section className="section">
       <h2>Hadith</h2>
-      <div className="grid">{p.hadiths.map(h => <div className="card" id={anchor(h.id)} key={h.id}>
+      <div className="grid srcgrid">{p.hadiths.map(h => <div className="card srccard" id={anchor(h.id)} key={h.id}>
         <h3>{h.book} {h.number}</h3>
+        <div className="srctext" tabIndex={0} role="group" aria-label={`${h.book} ${h.number}, full text`}>
         {h.section && <p><small>{h.section}</small></p>}
-        {h.arabic && <p dir="rtl" lang="ar" style={{ fontSize: "1.25em", lineHeight: 1.9 }}>{h.arabic}</p>}
+        {h.arabic && <p dir="rtl" lang="ar">{h.arabic}</p>}
         <p>{h.english}</p>
         {h.grades.length > 0 && <p><small>Grading: {h.grades.map(g => `${g.grade} (${g.name})`).join("; ")}</small></p>}
-        <p><small><a className="stretch" href={h.source} target="_blank" rel="noopener noreferrer">Source record</a> · {p.hadithSource}</small></p>
+        <p><small>Text: {p.hadithSource}</small></p>
+        </div>
+        <p className="srclink"><small><a className="stretch" href={`https://sunnah.com/${h.collection}:${h.number}`} target="_blank" rel="noopener noreferrer">Read on Sunnah.com →</a></small></p>
       </div>)}</div>
     </section>}
     <div className="notice">{p.disclaimer}</div>
