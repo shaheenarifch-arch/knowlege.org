@@ -4,7 +4,11 @@ import pathUr from "../content/i18n/path.ur.json";
 import pathAr from "../content/i18n/path.ar.json";
 import fastingUr from "../content/i18n/guides/fasting.ur.json";
 import fastingAr from "../content/i18n/guides/fasting.ar.json";
-import { getGuide, type Guide } from "./library";
+import prayerTimesUr from "../content/i18n/guides/salah/prayer-times.ur.json";
+import prayerTimesAr from "../content/i18n/guides/salah/prayer-times.ar.json";
+import travelUr from "../content/i18n/guides/salah/travel-prayer.ur.json";
+import travelAr from "../content/i18n/guides/salah/travel-prayer.ar.json";
+import { getGuide, getSub, type Guide } from "./library";
 import { milestones, type Milestone } from "./path";
 import { fill, type Locale, type Vars } from "./i18n";
 
@@ -26,9 +30,15 @@ export function milestonesIn(locale: Locale): Milestone[] {
 
 /** Translated Knowledge Hub guides. Add a guide here and to HUB_TRANSLATED in lib/i18n.ts. */
 type GuideText = Pick<Guide, "title" | "summary" | "agreed" | "schools" | "faqs"> & { alt: string; further: string[] };
-const GUIDES: Record<string, { ur: GuideText; ar: GuideText }> = { fasting: { ur: fastingUr, ar: fastingAr } };
+const GUIDES: Record<string, { ur: GuideText; ar: GuideText }> = {
+  fasting: { ur: fastingUr, ar: fastingAr },
+  "salah/prayer-times": { ur: prayerTimesUr, ar: prayerTimesAr },
+  "salah/travel-prayer": { ur: travelUr, ar: travelAr },
+};
+/** slug: "fasting", or "salah/prayer-times" for a sub-guide. */
 export function guideIn(locale: Locale, slug: string): Guide | undefined {
-  const g = getGuide(slug);
+  const [topic, sub] = slug.split("/");
+  const g = sub ? getSub(topic, sub) : getGuide(topic);
   if (!g || locale === "en") return g;
   const d = GUIDES[slug]?.[locale];
   if (!d) return undefined;

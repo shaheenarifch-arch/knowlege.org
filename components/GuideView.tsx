@@ -33,7 +33,7 @@ export function GuideView({ g, path, crumbs, mosqueSlug, inTopic, parent, siblin
   const refs = references(g, locale);
   const url = `${SITE}${lh(path)}`;
   const trail = [{ name: t("Home"), item: locale === "en" ? SITE : `${SITE}${lh("/")}` }, { name: t("Knowledge Hub"), item: `${SITE}/knowledge-hub` },
-    ...crumbs.map(c => ({ name: c.name, item: `${SITE}${c.path}` })), { name: g.title, item: url }];
+    ...crumbs.map(c => ({ name: c.name, item: `${SITE}${lh(c.path)}` })), { name: g.title, item: url }];
   const schema = [
     { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.summary, image: g.photo.src, url, inLanguage: locale,
       author: { "@type": "Organization", name: AUTHOR, url: `${SITE}/about` }, publisher: { "@type": "Organization", name: "Knowlege.org", url: SITE },
@@ -44,7 +44,7 @@ export function GuideView({ g, path, crumbs, mosqueSlug, inTopic, parent, siblin
   const m = mosqueFor(mosqueSlug);
   return <main className="shell page guide">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    <nav className="crumbs" aria-label={t("Breadcrumb")}><Link href={lh("/")}>{t("Home")}</Link> {sep} <Link href="/knowledge-hub">{t("Knowledge Hub")}</Link> {sep} {crumbs.map(c => <span key={c.path}><Link href={c.path}>{c.name}</Link> {sep} </span>)}<span>{g.title}</span></nav>
+    <nav className="crumbs" aria-label={t("Breadcrumb")}><Link href={lh("/")}>{t("Home")}</Link> {sep} <Link href="/knowledge-hub">{t("Knowledge Hub")}</Link> {sep} {crumbs.map(c => <span key={c.path}><Link href={lh(c.path)}>{c.name}</Link> {sep} </span>)}<span>{g.title}</span></nav>
     <span className="tag">{t("Knowledge Hub guide")}</span>
     <h1>{g.title}</h1>
     <p className="lead">{g.summary}</p>
