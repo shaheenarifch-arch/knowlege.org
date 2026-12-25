@@ -168,7 +168,7 @@ export function QuranTV() {
         </button>)}
       </div>
 
-      <p className="qtvabout">{current.about} Source: <a href={current.source.url} target="_blank" rel="noopener noreferrer">{current.source.name} on YouTube</a>.</p>
+      <p className="qtvabout">{current.about}</p>
     </div>
   </section>;
 }
