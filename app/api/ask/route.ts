@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { Locale } from "../../../lib/i18n";
 import { buildPassages, show } from "../../../lib/ask/passages";
-import { buildIndex, search, type Hit, type Index } from "../../../lib/ask/search";
+import { buildIndex, common, search, type Hit, type Index } from "../../../lib/ask/search";
 import { crisisKind } from "../../../lib/ask/crisis";
 import { getSurah } from "../../../lib/surahs";
 
@@ -92,6 +92,8 @@ export async function POST(req: Request) {
   // The question's own script decides the language of the answer.
   const asked = body?.locale === "ur" || body?.locale === "ar" ? body.locale : null;
   const locale: Locale = /[\u0600-\u06ff]/.test(q) ? (/[ٹڈڑںےہھگچپ]/.test(q) ? "ur" : asked ?? "ar") : "en";
+  const known = common(index(locale), q);
+  if (known.length) return json({ type: "answer", by: "common", locale, items: known.map(h => show(h.p, locale)), also: [] });
   const hits = search(index(locale), q.replace(/\b5(?= (?:pillars|daily|prayers))/i, "five").replace(/\b6(?= (?:pillars|articles|beliefs))/i, "six"));
   const { env } = await getCloudflareContext({ async: true }).catch(() => ({ env: {} }));
   const choice = await pick(env as unknown as Env, q, hits);
