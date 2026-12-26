@@ -22,6 +22,8 @@ import hhIngredients from "../content/library/guides/halal-haram/food-ingredient
 import hajj from "../content/library/guides/hajj-umrah.json";
 import hajjUmrah from "../content/library/guides/hajj-umrah/how-to-perform-umrah.json";
 import hajjDays from "../content/library/guides/hajj-umrah/hajj-day-by-day.json";
+import hajjIhram from "../content/library/guides/hajj-umrah/ihram-rules.json";
+import hajjSpecial from "../content/library/guides/hajj-umrah/women-children-special-cases.json";
 
 export interface Photo { src: string; alt: string; width: number; height: number; author: string; license: string; licenseUrl: string; sourceUrl: string }
 export interface Section { heading: string; paragraphs: string[]; points?: string[] }
@@ -41,7 +43,7 @@ export const AUTHOR = "Knowlege.org Editorial";
 export const REVIEWER = "Knowlege.org Editorial";
 export const LAST_REVIEWED = "2026-10-31";
 /** Review date of guides added or revised after LAST_REVIEWED. */
-const REVIEWED: Record<string, string> = { "hajj-umrah": "2026-12-25", "how-to-perform-umrah": "2026-12-25", "hajj-day-by-day": "2026-12-25" };
+const REVIEWED: Record<string, string> = { "hajj-umrah": "2026-12-25", "how-to-perform-umrah": "2026-12-25", "hajj-day-by-day": "2026-12-25", "ihram-rules": "2026-12-25", "women-children-special-cases": "2026-12-25" };
 export const reviewedOn = (slug: string) => REVIEWED[slug] ?? LAST_REVIEWED;
 export const DISCLAIMER = "This guide explains what the Qur'an, the Sunnah and the classical schools say. It is for learning, not a personal religious ruling (fatwa). For your own situation, ask a qualified scholar or your local imam.";
 
@@ -52,7 +54,7 @@ export const getGuide = (slug: string) => guides.find(g => g.slug === slug);
 export const subguides: Record<string, Guide[]> = {
   salah: [salahPrayerTimes, salahTravel, salahJumuah, salahEid, salahWitr, salahMissed, salahSahw] as Guide[],
   "halal-haram": [hhMeat, hhIngredients] as Guide[],
-  "hajj-umrah": [hajjUmrah, hajjDays] as Guide[],
+  "hajj-umrah": [hajjUmrah, hajjDays, hajjIhram, hajjSpecial] as Guide[],
 };
 export const getSubs = (topic: string): Guide[] => subguides[topic] ?? [];
 export const getSub = (topic: string, sub: string) => getSubs(topic).find(g => g.slug === sub);
