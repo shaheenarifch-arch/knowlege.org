@@ -5,12 +5,13 @@ export default function Page() {
   return <main className="shell page legal">
     <span className="tag">Privacy</span>
     <h1>Privacy Policy</h1>
-    <p className="lead">Last updated: 24 December 2026</p>
+    <p className="lead">Last updated: 25 December 2026</p>
     <p>Knowlege.org ("we") collects as little personal information as possible. This policy explains what we collect, why, and the choices you have.</p>
     <h2>Information we collect</h2>
     <ul>
       <li><strong>Newsletter.</strong> If you subscribe to the <Link href="/newsletter">Knowlege Letter</Link>, we store your email address, your chosen language, and the date you gave consent.</li>
       <li><strong>Research Desk searches.</strong> Searches run in your browser. Your search words are sent directly to the public sources being searched (<a href="https://alquran.cloud/api" target="_blank" rel="noopener noreferrer">AlQuran Cloud</a> for the Qur'an, and <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsDelivr</a>, which serves the hadith collections), not stored by us.</li>
+      <li><strong>Questions to Abdullah.</strong> Abdullah is our AI website guide. Your question is sent to our hosting provider's AI service (<a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener noreferrer">Cloudflare Workers AI</a>) to find the matching page. We do not save questions; we only count how many are asked each day. Please do not include personal details.</li>
       <li><strong>AI research questions.</strong> If AI research is switched on in future, questions you submit are sent to our AI service to generate a cited answer. Please do not include personal details in questions.</li>
       <li><strong>Technical data.</strong> Our hosting provider (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>) processes standard request data such as IP address and browser type to deliver and protect the site.</li>
       <li><strong>Language.</strong> On your first visit we choose a language from your browser settings and the country Cloudflare works out from your IP address; we do not store that country. If you pick a language in the menu, one small cookie named "lang" remembers it for a year. It is not used for tracking.</li>

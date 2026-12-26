@@ -38,7 +38,7 @@ function Answer({ r, locale }: { r: Reply; locale: Locale }) {
 
 /** Abdullah: the AI website guide. Shows passages from our pages, word for word. */
 export function Abdullah({ startOpen = false }: { startOpen?: boolean }) {
-  const { locale } = parsePath(usePathname() ?? "/"), t = ASK[locale], dir = locale === "en" ? "ltr" : "rtl";
+  const path = usePathname() ?? "/", { locale } = parsePath(path), t = ASK[locale], dir = locale === "en" ? "ltr" : "rtl";
   const [open, setOpen] = useState(startOpen), [q, setQ] = useState(""), [turns, setTurns] = useState<Turn[]>([]), [busy, setBusy] = useState(false);
   const log = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null), opener = useRef<HTMLButtonElement>(null);
   useEffect(() => { log.current?.lastElementChild?.scrollIntoView({ block: "start", behavior: "smooth" }); }, [turns]);
@@ -60,6 +60,7 @@ export function Abdullah({ startOpen = false }: { startOpen?: boolean }) {
     setTurns(x => x.map((y, i) => i === x.length - 1 ? { ...y, r } : y)); setBusy(false);
   }
 
+  if (!startOpen && /^\/(admin|abdullah-test)(\/|$)/.test(path)) return null; // not on the admin pages; the test page has its own
   if (!open) return <button ref={opener} className="ab-open" dir={dir} lang={locale} onClick={() => setOpen(true)}>{t.open}</button>;
   return <section className="ab-box" role="dialog" aria-label={t.title} dir={dir} lang={locale} onKeyDown={e => { if (e.key === "Escape") close(); }}>
     <header><div><strong>{t.title}</strong><span>{t.sub}</span></div><button onClick={close}>{t.close}</button></header>

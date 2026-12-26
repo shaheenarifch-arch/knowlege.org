@@ -4,7 +4,7 @@ export default function Page() {
   return <main className="shell page legal">
     <span className="tag">Terms</span>
     <h1>Terms of Use</h1>
-    <p className="lead">Last updated: 29 October 2026</p>
+    <p className="lead">Last updated: 25 December 2026</p>
     <p>By using Knowlege.org ("the site") you agree to these terms. If you do not agree, please do not use the site.</p>
     <h2>Educational purpose</h2>
     <p>The site is for learning and research. Nothing on it is a religious ruling (fatwa), or legal, medical or financial advice. For rulings, ask a qualified scholar.</p>
@@ -14,6 +14,7 @@ export default function Page() {
     <p>Listings link to independent organizations. We review them before listing, but we do not control those organizations and are not responsible for their services. Knowlege.org does not collect donations; please give directly through an organization's official channels.</p>
     <h2>Content and copyright</h2>
     <p>Original text on this site belongs to Knowlege.org. Source texts remain subject to their own licenses, such as public-domain translations and open datasets. You may share links and short quotes with attribution.</p>
+    <p>Adhan recording: Aaqib Azeez, uploaded by Atcovi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</p>
     <h2>Acceptable use</h2>
     <p>Please do not misuse the site, for example by attempting to disrupt it, scraping it at a damaging rate, or submitting unlawful or abusive content.</p>
     <h2>External links</h2>
