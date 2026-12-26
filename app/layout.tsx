@@ -3,6 +3,7 @@ import "./globals.css";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { LangSync } from "../components/LangSync";
+import { Abdullah } from "../components/Abdullah";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://knowlege.org";
 const DESCRIPTION = "A global learning, Qur'anic research, charity and community platform.";
@@ -23,6 +24,6 @@ const LANG_SCRIPT = `var m=location.pathname.match(/^\\/(ur|ar)(\\/|$)/);if(m){d
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en" suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} /></head>
-    <body><LangSync /><Nav />{children}<Footer /></body>
+    <body><LangSync /><Nav />{children}<Footer /><Abdullah /></body>
   </html>;
 }

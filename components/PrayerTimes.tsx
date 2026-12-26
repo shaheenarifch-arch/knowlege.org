@@ -252,7 +252,8 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
             <span>{t("Play the Adhan at each prayer time")}</span>
           </label>
           <button type="button" className="btn" onClick={test}>{playing ? t("■ Stop") : t("▶ Test the Adhan")}</button>
-          <small className="hint">{compact ? t("Works while this tab is open.") : t("Works while Knowlege.org is open in a browser tab (it can be in the background). Browsers do not allow websites to play sound once they are closed.")} {t(AUDIO.credit)}, <a href={AUDIO.licenseUrl} target="_blank" rel="noopener noreferrer">{AUDIO.license}</a>{t(", via")} <a href={AUDIO.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</small>
+          {/* The home page widget has no credit line; the credit is on /prayer-times and /terms, as the licence requires. */}
+          {!compact && <small className="hint">{t("Works while Knowlege.org is open in a browser tab (it can be in the background). Browsers do not allow websites to play sound once they are closed.")} {t(AUDIO.credit)}, <a href={AUDIO.licenseUrl} target="_blank" rel="noopener noreferrer">{AUDIO.license}</a>{t(", via")} <a href={AUDIO.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</small>}
         </div>
       </div>
 
