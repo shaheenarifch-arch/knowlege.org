@@ -7,7 +7,7 @@ import { Logo } from "./Logo";
 import { MenuAutoClose } from "./MenuAutoClose";
 
 const ITEMS = [
-  ["/quran", "Qur'an"], ["/hadith", "Hadith"], ["/knowledge-hub", "Knowledge Hub"], ["/islamic-calendar", "Calendar"], ["/blog", "Reflections"],
+  ["/quran", "Qur'an"], ["/hadith", "Hadith"], ["/knowledge-hub", "Knowledge Hub"], ["/islamic-calendar", "Calendar"], ["/ramadan", "Ramadan"], ["/blog", "Reflections"],
   ["/research", "Research"], ["/themes", "Themes"], ["/videos", "Media"], ["/charity", "Charity"], ["/help", "Help"], ["/newsletter", "Newsletter"],
 ] as const;
 

@@ -38,6 +38,10 @@ export function HomeView({ locale = "en" }: { locale?: Locale }) {
       <blockquote><p>{t("“Lo! this Qur'an guideth unto that which is straightest…”")}</p><cite><a href="https://quran.com/17/9" target="_blank" rel="noopener noreferrer">{t("Qur'an 17:9")}</a>{t(", Pickthall translation")}</cite></blockquote>
       <div className="actions"><Link className="btn primary" href="/quran">{t("Read the Qur'an")}</Link><Link className="btn" href="/research">{t("Search a word")}</Link></div>
     </div></section>
+    <section className="newcta"><div className="shell newctain">
+      <div><span className="tag">{t("Ramadan 2027")}</span><h2>{t("Sehri and iftar times for your city")}</h2><p>{t("Expected to begin on Monday 8 February 2027, depending on the moon.")}</p></div>
+      <Link className="btn primary" href="/ramadan">{t("See the Ramadan timetable")} {arrow}</Link>
+    </div></section>
     <QuranTV />
     <section className="newcta"><div className="shell newctain">
       <div><span className="tag">{t("New to Islam?")}</span><h2>{t("Start the Path to Success")}</h2><p>{t("A guided walkthrough in 12 milestones: history, practice, values and real examples, with a progress bar and a place to ask your questions.")}</p></div>

@@ -18,9 +18,17 @@ const DUAS: Array<{ title: string; ar: string; tr: string; en: string; ref: stri
     ref: "Jami' at-Tirmidhi 3513", url: "https://sunnah.com/tirmidhi:3513" },
 ];
 
+const FAQS: Array<{ q: string; a: string; links: Array<[string, string]> }> = [
+  { q: "When can I break my fast?", a: "At sunset, which is the Maghrib time in the timetable above. The Prophet ﷺ encouraged breaking the fast promptly once the sun has set.", links: [["Qur'an 2:187", "https://quran.com/2/187"], ["Sahih al-Bukhari 1957", "https://sunnah.com/bukhari:1957"]] },
+  { q: "What time does sehri end?", a: "At true dawn, which is the Fajr time in the timetable above. Imsak is shown as a precaution, about ten minutes earlier.", links: [["Qur'an 2:187", "https://quran.com/2/187"], ["Sahih al-Bukhari 1923", "https://sunnah.com/bukhari:1923"]] },
+  { q: "When does Ramadan 2027 start?", a: "Ramadan 1448 is expected to begin on Monday 8 February 2027, so the first tarawih would be on the evening of Sunday 7 February. It is confirmed only by the moon the evening before and may be a day later where you live, so follow your local mosque.", links: [] },
+];
+
 export default function Page() {
   const dusk = mosques.find(m => m.name === "Hassan II Mosque") ?? mosques[0];
+  const schema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return <main className="shell page ramadan">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <span className="tag">Ramadan 1448 · 2027</span>
     <h1>Ramadan 2027: Sehri and Iftar Times</h1>
     <p className="lead">Ramadan 1448 is expected to begin on Monday 8 February 2027 and end around 9 March 2027, depending on the sighting of the moon. Find the full month's sehri (pre-dawn meal) and iftar (breaking the fast) times for your city, then add them to your phone's calendar or print them.</p>
@@ -41,6 +49,13 @@ export default function Page() {
         <div><dt>Zakat al-Fitr</dt><dd>Paid before the Eid prayer</dd></div>
       </dl>
       <p className="help">Dates follow the Umm al-Qura calculation and may move by a day with local moon sighting. See the <Link href="/islamic-calendar">Islamic Calendar</Link> for the full month view.</p>
+    </section>
+
+    <section className="section" aria-labelledby="faq-h">
+      <h2 id="faq-h">Common questions</h2>
+      {FAQS.map((f, i) => <details className="faq" key={f.q} open={i === 0}><summary>{f.q}</summary>
+        <p>{f.a}{f.links.map(([l, u]) => <span key={u}> <a className="cite" href={u} target="_blank" rel="noopener noreferrer">({l})</a></span>)}</p></details>)}
+      <p className="help">More rules, with the four schools side by side: <Link href="/knowledge-hub/fasting">Ramadan fasting rules</Link>.</p>
     </section>
 
     <section className="section" aria-labelledby="dua-h">

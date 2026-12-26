@@ -1,7 +1,7 @@
 // Metadata for the 114 surahs of the Qur'an: number, transliterated name, English meaning,
 // verse count (Hafs 'an 'Asim / Kufan count, 6,236 verses in total) and place of revelation.
 // Meccan/Medinan follows the Tanzil metadata used by AlQuran Cloud; scholars differ on a few
-// surahs (e.g. 13, 55, 76, 98, 99). No Qur'anic text is stored here: the reader loads it at runtime.
+// surahs (e.g. 13, 55, 76, 98, 99). The verses themselves are in content/quran (see lib/quran-text.ts).
 export type Surah = { n: number; name: string; ar: string; meaning: string; verses: number; type: "Meccan" | "Medinan" };
 
 const M = "Meccan", D = "Medinan";
