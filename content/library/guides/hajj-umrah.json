@@ -1,0 +1,170 @@
+{
+  "slug": "hajj-umrah",
+  "title": "Hajj and Umrah: Who Must Go, When, and How They Differ",
+  "summary": "The pilgrimage to Makkah explained: who must perform Hajj, how Umrah differs, the three ways to combine them, what makes a Hajj valid, and where the four Sunni schools agree and differ.",
+  "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Kaaba_during_Hajj_-_edited.jpg/1280px-The_Kaaba_during_Hajj_-_edited.jpg",
+    "alt": "Thousands of pilgrims walking around the Ka'bah in Masjid al-Haram during Hajj",
+    "width": 1280,
+    "height": 898,
+    "author": "Adli Wahid, edited by Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj_-_edited.jpg"
+  },
+  "cta": {
+    "href": "/knowledge-hub/hajj-umrah/how-to-perform-umrah",
+    "label": "How to perform Umrah, step by step"
+  },
+  "box": {
+    "title": "Hajj 2027 (1448 AH)",
+    "paragraphs": [
+      "Hajj is expected from Friday 14 May to Wednesday 19 May 2027, with the Day of Arafah on Saturday 15 May. The dates depend on the sighting of the moon and are confirmed by Saudi Arabia.",
+      "If you live in a country in the Direct Hajj Program, which includes the United States, the only official way to register and book is the Saudi Ministry of Hajj and Umrah's Nusuk Hajj website. Registration opened on 1 December 2026, and package booking is announced for 1 Sha'ban 1448, expected on 9 January 2027. In other countries, ask your national Hajj authority."
+    ],
+    "link": {
+      "url": "https://hajj.nusuk.sa/",
+      "label": "Open the official Nusuk Hajj website"
+    }
+  },
+  "agreed": [
+    {
+      "heading": "What Hajj and Umrah are",
+      "paragraphs": [
+        "Hajj is the pilgrimage to Makkah and one of the five pillars of Islam [H bukhari 8]. The Qur'an calls it a duty that people owe to God, for whoever is able to find a way there [Q 3:97], and tells how Abraham was commanded to proclaim it to all people [Q 22:27].",
+        "Umrah, often called the lesser pilgrimage, is a shorter act of worship: ihram, walking around the Ka'bah, walking between Safa and Marwah, and shaving or cutting the hair. The Prophet ﷺ said that one Umrah to the next wipes away what is between them, and that an accepted Hajj has no reward but Paradise [H bukhari 1773]."
+      ]
+    },
+    {
+      "heading": "Who must perform Hajj",
+      "paragraphs": [
+        "Hajj is required once in a lifetime. When a man asked whether it was every year, the Prophet ﷺ made clear that it was not [H muslim 1337]; anything beyond the first is voluntary [H abudawud 1721]. The schools agree it is due from a person who is:"
+      ],
+      "points": [
+        "Muslim, adult and of sound mind.",
+        "Able to go: healthy enough to travel, with a safe route.",
+        "Able to afford it: the cost of the journey, and the needs of the family left at home, after debts that are due."
+      ]
+    },
+    {
+      "heading": "How Hajj and Umrah differ",
+      "paragraphs": [
+        "Both begin with ihram and include tawaf and sa'i. The main differences are:"
+      ],
+      "points": [
+        "Time: Hajj is performed on set days in Dhul-Hijjah, within its known months [Q 2:197]. Umrah can be performed through the year.",
+        "Place: Umrah takes place in Makkah. Hajj also takes pilgrims to Mina, Arafah and Muzdalifah.",
+        "Length: Umrah usually takes a few hours. The days of Hajj run from the 8th to the 12th or 13th of Dhul-Hijjah.",
+        "Duty: Hajj is a pillar of Islam. The schools differ on whether Umrah is required (see More detail). Umrah does not replace Hajj."
+      ]
+    },
+    {
+      "heading": "The three ways to perform Hajj",
+      "paragraphs": [
+        "The companions who travelled with the Prophet ﷺ entered ihram in three different ways [H bukhari 1562], and all four schools accept each of them:"
+      ],
+      "points": [
+        "Tamattu': perform Umrah in the months of Hajj, leave ihram, then enter ihram again for Hajj on the 8th of Dhul-Hijjah.",
+        "Qiran: enter ihram for Umrah and Hajj together, and stay in ihram until the Day of Sacrifice.",
+        "Ifrad: enter ihram for Hajj alone.",
+        "Pilgrims from outside Makkah who choose tamattu' or qiran offer a sacrifice. Whoever cannot find one fasts three days during Hajj and seven after returning [Q 2:196]."
+      ]
+    },
+    {
+      "heading": "What makes a Hajj valid",
+      "paragraphs": [
+        "Some acts are essential: without them there is no Hajj. The schools agree on ihram (the intention to enter the pilgrimage), standing at Arafah, and the main tawaf after it (tawaf al-ifadah). The Prophet ﷺ said that Hajj is Arafah [H tirmidhi 889]: whoever misses it has missed Hajj that year.",
+        "Other acts are required, but if one is missed the Hajj can usually still be completed, and the person offers a sacrifice in Makkah to make up for it. If you miss something, ask a scholar before you leave Makkah."
+      ]
+    },
+    {
+      "heading": "Preparing well",
+      "paragraphs": [
+        "The Qur'an tells pilgrims to take provision, and says the best provision is mindfulness of God. It forbids indecency, wrongdoing and quarrelling during Hajj [Q 2:197]."
+      ],
+      "points": [
+        "Repent sincerely, return what you owe people, and ask forgiveness of anyone you have wronged.",
+        "Use lawful money, and leave enough for those who depend on you.",
+        "Learn the rites before you travel. The Prophet ﷺ told his companions to learn them from him [H muslim 1297].",
+        "Check visa, vaccination and permit rules with official sources, and speak to your doctor if you have a health condition."
+      ]
+    }
+  ],
+  "schools": [
+    {
+      "question": "Is Umrah required?",
+      "hanafi": "An emphasised sunnah once in a lifetime; some Hanafi scholars call it wajib.",
+      "maliki": "An emphasised sunnah once in a lifetime.",
+      "shafii": "Obligatory once in a lifetime.",
+      "hanbali": "Obligatory once in a lifetime."
+    },
+    {
+      "question": "Must Hajj be done in the first year a person is able?",
+      "hanafi": "Yes, in the relied-upon view.",
+      "maliki": "Yes, in the well-known view.",
+      "shafii": "It may be delayed by someone who firmly intends to go and does not expect to lose the ability.",
+      "hanbali": "Yes [H ibnmajah 2883]."
+    },
+    {
+      "question": "Which way of performing Hajj is best?",
+      "hanafi": "Qiran.",
+      "maliki": "Ifrad.",
+      "shafii": "Ifrad, when Umrah is also performed that year.",
+      "hanbali": "Tamattu'."
+    },
+    {
+      "question": "Essential acts (pillars) of Hajj",
+      "hanafi": "Standing at Arafah and tawaf al-ifadah; ihram is a condition that comes before them.",
+      "maliki": "Ihram, sa'i, standing at Arafah, tawaf al-ifadah.",
+      "shafii": "Ihram, standing at Arafah, tawaf al-ifadah, sa'i, shaving or cutting the hair, and keeping most of them in order.",
+      "hanbali": "Ihram, standing at Arafah, tawaf al-ifadah, sa'i."
+    },
+    {
+      "question": "Status of sa'i in Hajj",
+      "hanafi": "Required (wajib); a sacrifice makes up for missing it.",
+      "maliki": "Pillar.",
+      "shafii": "Pillar.",
+      "hanbali": "Pillar."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does performing Umrah replace Hajj?",
+      "a": "No. Even many Umrahs do not take the place of the obligatory Hajj, because Hajj has its own days and its own rites, above all standing at Arafah [H tirmidhi 889]."
+    },
+    {
+      "q": "Does Hajj wipe away all sins?",
+      "a": "The Prophet ﷺ said that whoever performs Hajj for God, without indecency or wrongdoing, returns as on the day they were born [H bukhari 1521]. Scholars explain that what is owed to other people, such as debts and rights taken from them, must still be returned."
+    },
+    {
+      "q": "Can I go for Hajj if I have debts?",
+      "a": "Debts that are due now come first, because Hajj is a duty only on those who are able [Q 3:97]. If your payments are on schedule and you can afford both, or the lender agrees, many scholars see no problem. A Hajj performed while in debt is still valid."
+    },
+    {
+      "q": "How many times did the Prophet ﷺ perform Hajj and Umrah?",
+      "a": "Anas said he performed Umrah four times and Hajj once [H bukhari 1778]. That Hajj is known as the Farewell Hajj, and Jabir's long account of it [H muslim 1218] is a main source for how the rites are performed."
+    },
+    {
+      "q": "Is Umrah in Ramadan special?",
+      "a": "Yes. The Prophet ﷺ told a woman who had missed Hajj with him that an Umrah in Ramadan equals a Hajj in reward [H bukhari 1863]. It does not remove the duty to perform Hajj."
+    },
+    {
+      "q": "Can someone perform Hajj for a relative who cannot go?",
+      "a": "A woman asked the Prophet ﷺ whether she could perform Hajj for her elderly father, who could not sit firmly on a mount, and he said yes [H bukhari 1513]. The schools set conditions, for example on whether the person must have performed their own Hajj first, so ask a scholar."
+    }
+  ],
+  "furtherReading": [
+    {
+      "name": "Hajj in Sahih al-Bukhari on Sunnah.com",
+      "url": "https://sunnah.com/bukhari/25"
+    },
+    {
+      "name": "Umrah in Sahih al-Bukhari on Sunnah.com",
+      "url": "https://sunnah.com/bukhari/26"
+    },
+    {
+      "name": "Surah al-Baqarah (2:196) on Hajj and Umrah, Quran.com",
+      "url": "https://quran.com/2/196"
+    }
+  ]
+}

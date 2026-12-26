@@ -39,6 +39,7 @@ export function buildPassages(locale: Locale): Passage[] {
   const guide = (g: Guide, path: string) => {
     const url = localHref(locale, path), page = g.title;
     add({ page, url, heading: g.title, body: [g.summary], ruling: true });
+    if (g.box) add({ page, url: `${url}#dates`, heading: g.box.title, keys: "when is start begin date dates register registration book booking nusuk", body: g.box.paragraphs, points: [`[[${g.box.link.url}|${g.box.link.label}]]`] });
     g.agreed.forEach((s, i) => add({ page, url: `${url}#s${i}`, heading: s.heading, body: s.paragraphs, points: s.points, ruling: true }));
     g.faqs.forEach(f => add({ page, url: `${url}#questions`, heading: f.q, body: [f.a], ruling: true }));
     g.schools.forEach(s => add({ page, url: `${url}#detail`, heading: s.question, body: [], points: [s.hanafi, s.maliki, s.shafii, s.hanbali].map((t, i) => `${SCHOOLS[locale][i]}: ${t}`), ruling: true }));
