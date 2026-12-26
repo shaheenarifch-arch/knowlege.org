@@ -14,7 +14,7 @@ export default function Page() {
     <span className="tag">{surahs.length} surahs · {TOTAL_VERSES.toLocaleString("en-US")} verses</span>
     <h1>Read the Qur'an</h1>
     <p className="lead">Choose a surah to read its Arabic text with an English translation, verse by verse. Every verse links to Quran.com so you can check it at the source.</p>
-    <div className="notice">{ATTRIBUTION}. The text is loaded from the source each time and shown exactly as published. A translation conveys meaning only; it is not the Qur'an itself.</div>
+    <div className="notice">{ATTRIBUTION}. The text is shown exactly as published by the source. A translation conveys meaning only; it is not the Qur'an itself.</div>
     <p className="help">
       How to use: pick a surah below, then scroll through its verses. Use the verse number to share a link to one verse.
       Looking for a word or theme? <Link href="/research">Search the Qur'an</Link>. About this text: <Link href="/about#sources">How we use sources</Link>.

@@ -29,6 +29,7 @@ export interface Guide {
   agreed: Section[];          // positions the four schools share
   schools: SchoolView[];      // where they differ (More detail)
   faqs: Faq[];
+  cta?: { href: string; label: string }; // button under the introduction
   furtherReading: Array<{ name: string; url: string }>;
 }
 

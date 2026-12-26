@@ -1,12 +1,14 @@
 {
   "slug": "fasting",
-  "title": "Fasting (Sawm): Ramadan Rules, Exemptions and Make-Up Days",
-  "summary": "A clear guide to fasting in Islam: who must fast in Ramadan, what the fast involves, what breaks it, who is exempt, and how missed fasts are made up or compensated.",
+  "title": "Ramadan Fasting Rules: What Breaks the Fast, Exemptions and Make-Up Days",
+  "summary": "The rules of fasting in Ramadan, explained simply: when you can break your fast, what breaks it and what does not, who is exempt, and how missed fasts are made up.",
   "photo": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Iftar_for_Ramadhan.jpg/1280px-Iftar_for_Ramadhan.jpg",
     "alt": "An iftar spread of dates, fruit and drinks laid out to break the Ramadan fast",
-    "width": 1280, "height": 671,
-    "author": "Flickr user raasiel", "license": "CC BY 2.0",
+    "width": 1280,
+    "height": 671,
+    "author": "Flickr user raasiel",
+    "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iftar_for_Ramadhan.jpg"
   },
@@ -131,6 +133,22 @@
   ],
   "faqs": [
     {
+      "q": "When can I break my fast?",
+      "a": "At sunset, which is when the time for the Maghrib prayer begins [Q 2:187]. Break it promptly once the sun has set: the Prophet ﷺ said people remain in goodness as long as they hasten to break the fast [H bukhari 1957]. Sunset changes every day and from city to city, so use a reliable local timetable."
+    },
+    {
+      "q": "What are the basic rules of fasting in Ramadan?",
+      "a": "Make the intention to fast, then avoid eating, drinking and marital relations from true dawn (the start of Fajr) until sunset [Q 2:187]. Fasting is obligatory on every Muslim who is adult, sane, able to fast and not travelling. Guard your tongue as well: the fast is more than hunger [H bukhari 1903]."
+    },
+    {
+      "q": "Who is exempt from fasting in Ramadan?",
+      "a": "The sick, when fasting would harm them, and travellers may leave the fast and make up the days later [Q 2:184]. Women in menstruation or post-natal bleeding do not fast and make up the days [H muslim 335c]. Pregnant and breastfeeding women who fear for themselves or the child may also leave it. Those who cannot fast and are not expected to recover feed one poor person for each day. See the sections above for the details."
+    },
+    {
+      "q": "When do I have to stop eating before the fast?",
+      "a": "At true dawn, which is when the time for the Fajr prayer begins [Q 2:187]. The pre-dawn meal (suhur, also called sehri) is recommended even if it is small, because there is blessing in it [H bukhari 1923]."
+    },
+    {
       "q": "Do eye drops, injections or inhalers break the fast?",
       "a": "Classical scholars of all four schools agreed that what enters the body through a recognised opening breaks the fast. For modern medicine, contemporary scholars and fiqh councils differ: many say non-nourishing injections do not break the fast, while asthma inhalers are disputed. Ask a qualified scholar for your specific treatment, and remember that genuine illness is itself a valid reason not to fast [Q 2:184]."
     },
@@ -164,7 +182,17 @@
     }
   ],
   "furtherReading": [
-    { "name": "Book of Fasting in Sahih al-Bukhari on Sunnah.com", "url": "https://sunnah.com/bukhari/30" },
-    { "name": "Qur'an 2:183-187, the verses of fasting, on Quran.com", "url": "https://quran.com/2/183-187" }
-  ]
+    {
+      "name": "Book of Fasting in Sahih al-Bukhari on Sunnah.com",
+      "url": "https://sunnah.com/bukhari/30"
+    },
+    {
+      "name": "Qur'an 2:183-187, the verses of fasting, on Quran.com",
+      "url": "https://quran.com/2/183-187"
+    }
+  ],
+  "cta": {
+    "href": "/ramadan",
+    "label": "See sehri and iftar times for your city"
+  }
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { surahs, getSurah, ATTRIBUTION } from "../../../lib/surahs";
 import { SurahReader } from "../../../components/SurahReader";
 
+export const dynamicParams = false; // all 114 are prebuilt
 export function generateStaticParams() { return surahs.map(s => ({ surah: String(s.n) })); }
 
 type Props = { params: Promise<{ surah: string }> };
@@ -40,7 +41,7 @@ export default async function Page({ params }: Props) {
     <span className="tag">Surah {s.n} · {s.verses} verses · {s.type}</span>
     <h1>{s.name}</h1>
     <p className="lead">{s.meaning}</p>
-    <div className="notice">{ATTRIBUTION}. Shown exactly as the source returns it; a translation conveys meaning only.</div>
+    <div className="notice">{ATTRIBUTION}. Arabic text from the <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">Tanzil Project</a>. Shown exactly as published; a translation conveys meaning only.</div>
     <p className="help">
       Each verse shows the Arabic first, then the English. Tap a verse number to get a link to that verse, or "Read on Quran.com"
       to compare other translations and listen to recitation. <Link href="/research">Search the Qur'an</Link> ·{" "}

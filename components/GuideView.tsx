@@ -48,6 +48,7 @@ export function GuideView({ g, path, crumbs, mosqueSlug, inTopic, parent, siblin
     <span className="tag">{t("Knowledge Hub guide")}</span>
     <h1>{g.title}</h1>
     <p className="lead">{g.summary}</p>
+    {g.cta && <p><Link className="btn primary" href={lh(g.cta.href)}>{g.cta.label} {locale === "en" ? "→" : "←"}</Link></p>}
     {parent && <p className="meta partof"><Rich locale={locale} text={t("Part of the [{title}]({href}) guide.", { title: parent.title, href: parent.href })} /></p>}
     <p className="meta">{t("Written by {author} · Reviewed by {reviewer} · Last reviewed {date}", { author: AUTHOR, reviewer: REVIEWER, date: new Date(LAST_REVIEWED).toLocaleDateString(locale === "en" ? "en-GB" : `${locale}-u-ca-gregory-nu-latn`, { day: "numeric", month: "long", year: "numeric" }) })}</p>
     <Photo photo={g.photo} priority locale={locale} />
