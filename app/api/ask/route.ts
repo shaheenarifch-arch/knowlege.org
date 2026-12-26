@@ -92,7 +92,7 @@ export async function POST(req: Request) {
   // The question's own script decides the language of the answer.
   const asked = body?.locale === "ur" || body?.locale === "ar" ? body.locale : null;
   const locale: Locale = /[\u0600-\u06ff]/.test(q) ? (/[ٹڈڑںےہھگچپ]/.test(q) ? "ur" : asked ?? "ar") : "en";
-  const hits = search(index(locale), q);
+  const hits = search(index(locale), q.replace(/\b5(?= (?:pillars|daily|prayers))/i, "five").replace(/\b6(?= (?:pillars|articles|beliefs))/i, "six"));
   const { env } = await getCloudflareContext({ async: true }).catch(() => ({ env: {} }));
   const choice = await pick(env as unknown as Env, q, hits);
   if (choice === "SELF" || choice === "DANGER") return json({ type: "crisis", kind: choice === "SELF" ? "self" : "danger" });
@@ -100,8 +100,13 @@ export async function POST(req: Request) {
   const chosen = choice ? choice.map(i => hits[i]) : hits.filter(h => h.cover >= 0.7).slice(0, 1);
   const by = choice ? "ai" : "search";
   if (!chosen.length) return json({ type: "none", by, locale });
+  // Two parts of the same section are shown as one card, in page order.
+  const [a, b] = [...chosen].sort((x, y) => Number(x.p.id) - Number(y.p.id));
+  const items = b && a.p.url === b.p.url && a.p.heading === b.p.heading && !a.p.points?.length
+    ? [show({ ...b.p, body: [...a.p.body, ...b.p.body], ruling: a.p.ruling || b.p.ruling }, locale)]
+    : chosen.map(h => show(h.p, locale));
   const used = new Set(chosen.map(h => h.p.url.split("#")[0]));
   const also: Array<{ title: string; url: string }> = [];
   for (const h of hits) { const url = h.p.url.split("#")[0]; if (!used.has(url) && h.cover >= 0.5 && also.length < 2) { used.add(url); also.push({ title: h.p.page, url: h.p.url }); } }
-  return json({ type: "answer", by, locale, items: chosen.map(h => show(h.p, locale)), also });
+  return json({ type: "answer", by, locale, items, also });
 }
