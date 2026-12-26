@@ -20,6 +20,6 @@ export default function Page() {
     <section className="section"><h2>Madinah</h2><HolySites city="Madinah" /></section>
     <section className="section"><h2>Jerusalem</h2><HolySites city="Jerusalem" /></section>
     <p className="meta">{ZIYARAT_NOTE}</p>
-    <p><Link href="/knowledge-hub">← Knowledge Hub</Link> · <Link href="/islamic-calendar">Islamic calendar</Link></p>
+    <p><Link href="/knowledge-hub">← Knowledge Hub</Link> · <Link href="/knowledge-hub/hajj-umrah">Hajj and Umrah guide</Link> · <Link href="/islamic-calendar">Islamic calendar</Link></p>
   </main>;
 }

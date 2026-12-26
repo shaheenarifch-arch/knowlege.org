@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { references, plain, AUTHOR, REVIEWER, LAST_REVIEWED, DISCLAIMER, type Guide } from "../lib/library";
+import { references, plain, AUTHOR, REVIEWER, reviewedOn, DISCLAIMER, type Guide } from "../lib/library";
 import { Cited } from "./Cited";
 import { Photo } from "./Photo";
 import { Rich } from "./Rich";
@@ -37,7 +37,7 @@ export function GuideView({ g, path, crumbs, mosqueSlug, inTopic, parent, siblin
   const schema = [
     { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.summary, image: g.photo.src, url, inLanguage: locale,
       author: { "@type": "Organization", name: AUTHOR, url: `${SITE}/about` }, publisher: { "@type": "Organization", name: "Knowlege.org", url: SITE },
-      dateModified: LAST_REVIEWED, citation: refs.map(r => r.url) },
+      dateModified: reviewedOn(g.slug), citation: refs.map(r => r.url) },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a, locale) } })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: t.item })) },
   ];
@@ -50,8 +50,14 @@ export function GuideView({ g, path, crumbs, mosqueSlug, inTopic, parent, siblin
     <p className="lead">{g.summary}</p>
     {g.cta && <p><Link className="btn primary" href={lh(g.cta.href)}>{g.cta.label} {locale === "en" ? "→" : "←"}</Link></p>}
     {parent && <p className="meta partof"><Rich locale={locale} text={t("Part of the [{title}]({href}) guide.", { title: parent.title, href: parent.href })} /></p>}
-    <p className="meta">{t("Written by {author} · Reviewed by {reviewer} · Last reviewed {date}", { author: AUTHOR, reviewer: REVIEWER, date: new Date(LAST_REVIEWED).toLocaleDateString(locale === "en" ? "en-GB" : `${locale}-u-ca-gregory-nu-latn`, { day: "numeric", month: "long", year: "numeric" }) })}</p>
+    <p className="meta">{t("Written by {author} · Reviewed by {reviewer} · Last reviewed {date}", { author: AUTHOR, reviewer: REVIEWER, date: new Date(reviewedOn(g.slug)).toLocaleDateString(locale === "en" ? "en-GB" : `${locale}-u-ca-gregory-nu-latn`, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) })}</p>
     <Photo photo={g.photo} priority locale={locale} />
+
+    {g.box && <aside className="notice guidebox" id="dates">
+      <h2>{g.box.title}</h2>
+      {g.box.paragraphs.map((x, i) => <p key={i}>{x}</p>)}
+      <p><a href={g.box.link.url} target="_blank" rel="noopener noreferrer">{g.box.link.label} ↗</a></p>
+    </aside>}
 
     <nav className="toc" aria-label={t("On this page")}>
       <strong>{t("On this page")}</strong>
