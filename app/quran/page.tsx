@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { surahs, TOTAL_VERSES, ATTRIBUTION } from "../../lib/surahs";
+import { SHARE_IMAGE } from "../../lib/share-image";
 
 const title = "Read the Qur'an";
 const description = "Read all 114 surahs of the Qur'an free online: Uthmani Arabic text with Marmaduke Pickthall's public-domain English translation, verse by verse.";
 export const metadata = {
   title, description, alternates: { canonical: "/quran" },
-  openGraph: { url: "./", title, description, type: "website" },
+  openGraph: { images: [SHARE_IMAGE], url: "./", title, description, type: "website" },
   twitter: { card: "summary", title, description },
 };
 

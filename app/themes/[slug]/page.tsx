@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { themeList, getTheme, collectionName, verseUrl, hadithUrl, gradeLine, THEME_REVIEWED, THEME_DISCLAIMER } from "../../../lib/themes";
 import { topics, getGuide, AUTHOR } from "../../../lib/library";
+import { SHARE_IMAGE } from "../../../lib/share-image";
 
 export function generateStaticParams() { return themeList.map(t => ({ slug: t.slug })); }
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const title = `${t.title} in the Qur'an and Hadith`;
   return {
     title, description: t.summary, alternates: { canonical: `/themes/${t.slug}` },
-    openGraph: { title, description: t.summary, type: "article", url: `/themes/${t.slug}` },
+    openGraph: { images: [SHARE_IMAGE], title, description: t.summary, type: "article", url: `/themes/${t.slug}` },
     twitter: { card: "summary", title, description: t.summary },
   };
 }

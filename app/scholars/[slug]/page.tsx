@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { scholars, getScholar } from "../../../lib/scholars";
+import { SHARE_IMAGE } from "../../../lib/share-image";
 
 export function generateStaticParams() { return scholars.map(s => ({ slug: s.slug })); }
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const title = `${s.name}: Life, Teachers and Works`;
   return {
     title, description: s.summary, alternates: { canonical: `/scholars/${s.slug}` },
-    openGraph: { url: "./", title, description: s.summary, type: "profile" },
+    openGraph: { images: [SHARE_IMAGE], url: "./", title, description: s.summary, type: "profile" },
     twitter: { card: "summary", title, description: s.summary },
   };
 }

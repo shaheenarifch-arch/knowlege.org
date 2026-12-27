@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HADITH_CARDS, getHadithCard } from "../../../lib/hadith-cards";
 import { HadithText } from "../../../components/HadithText";
+import { SHARE_IMAGE } from "../../../lib/share-image";
 
 export function generateStaticParams() { return HADITH_CARDS.map(h => ({ slug: h.slug })); }
 export const dynamicParams = false;
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   const h = getHadithCard((await params).slug);
   if (!h) return {};
   const title = `${h.title} (Sahih al-Bukhari ${h.n})`;
-  return { title, description: h.summary, alternates: { canonical: `/hadith/${h.slug}` }, openGraph: { title, description: h.summary, type: "article", url: `/hadith/${h.slug}` } };
+  return { title, description: h.summary, alternates: { canonical: `/hadith/${h.slug}` }, openGraph: { images: [SHARE_IMAGE], title, description: h.summary, type: "article", url: `/hadith/${h.slug}` } };
 }
 
 export default async function Page({ params }: Props) {
