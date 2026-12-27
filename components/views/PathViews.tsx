@@ -33,7 +33,7 @@ export function stepMetadata(locale: Locale, step: string): Metadata {
   const description = `${m.short}. ${t("New to Islam: the Path to Success, milestone {i} of {n}.", { i, n: list.length - 1 })} ${plain(m.falah, locale)}`;
   return {
     title: `${m.title} | ${t("New to Islam")}`, description, alternates: alternates(locale, `/new-to-islam/${m.slug}`),
-    openGraph: { title: m.title, description, type: "article", images: [{ url: m.photo.src, width: m.photo.width, height: m.photo.height, alt: m.photo.alt }] },
+    openGraph: { url: "./", title: m.title, description, type: "article", images: [{ url: m.photo.src, width: m.photo.width, height: m.photo.height, alt: m.photo.alt }] },
   };
 }
 

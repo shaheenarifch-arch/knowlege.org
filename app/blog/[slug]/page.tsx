@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   if (!p) return {};
   // Editorial guides with a photo also get their own share image.
   return { title: p.title, description: p.summary, alternates: { canonical: `/blog/${p.slug}` },
-    ...(p.photo ? { openGraph: { title: p.title, description: p.summary, type: "article", images: [p.photo.src] } } : {}) };
+    ...(p.photo ? { openGraph: { url: "./", title: p.title, description: p.summary, type: "article", images: [p.photo.src] } } : {}) };
 }
 
 export default async function Page({ params }: Props) {

@@ -19,7 +19,7 @@ export const metadata = {
   title: "How to Seek Knowledge Well: A Muslim's Guide to Learning",
   description: doc.summary,
   alternates: { canonical: PATH },
-  openGraph: { title: doc.title, description: doc.summary, type: "article", images: [{ url: doc.photo.src, width: doc.photo.width, height: doc.photo.height, alt: doc.photo.alt }] },
+  openGraph: { url: "./", title: doc.title, description: doc.summary, type: "article", images: [{ url: doc.photo.src, width: doc.photo.width, height: doc.photo.height, alt: doc.photo.alt }] },
   twitter: { card: "summary_large_image", title: doc.title, description: doc.summary, images: [doc.photo.src] },
 };
 

@@ -7,7 +7,7 @@ export const metadata = {
   title: "Holy Sites and Ziyarat: Makkah, Madinah and Al-Aqsa",
   description: "The Ka'bah, Hajr-e-Aswad, Maqam-e-Ibrahim, Zamzam, Masjid an-Nabawi, Roza-e-Rasool ﷺ, Jannat al-Baqi', Uhud, Ghar-e-Thawr, Ghar-e-Hira and Al-Aqsa — with their history from the Qur'an and Sunnah.",
   alternates: { canonical: "/holy-sites" },
-  openGraph: { images: [{ url: KAABAH.src, width: KAABAH.width, height: KAABAH.height, alt: KAABAH.alt }] },
+  openGraph: { url: "./", images: [{ url: KAABAH.src, width: KAABAH.width, height: KAABAH.height, alt: KAABAH.alt }] },
 };
 
 export default function Page() {

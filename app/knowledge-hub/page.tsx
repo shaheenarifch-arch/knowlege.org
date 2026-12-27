@@ -10,7 +10,7 @@ export const metadata = {
   title: "Knowledge Hub: Islamic Guides with Sources",
   description: "Clear guides to Islamic practice — purity, prayer, fasting, zakah, marriage and more — showing what the four schools agree on, with every point linked to the Qur'an and hadith. Plus a Hijri calendar.",
   alternates: { canonical: "/knowledge-hub" },
-  openGraph: { title: "Knowledge Hub | Knowlege.org", images: [{ url: KAABAH.src, width: KAABAH.width, height: KAABAH.height, alt: KAABAH.alt }] },
+  openGraph: { url: "./", title: "Knowledge Hub | Knowlege.org", images: [{ url: KAABAH.src, width: KAABAH.width, height: KAABAH.height, alt: KAABAH.alt }] },
   twitter: { card: "summary_large_image", images: [KAABAH.src] },
 };
 

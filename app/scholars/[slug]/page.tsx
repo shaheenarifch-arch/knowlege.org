@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   const title = `${s.name}: Life, Teachers and Works`;
   return {
     title, description: s.summary, alternates: { canonical: `/scholars/${s.slug}` },
-    openGraph: { title, description: s.summary, type: "profile" },
+    openGraph: { url: "./", title, description: s.summary, type: "profile" },
     twitter: { card: "summary", title, description: s.summary },
   };
 }
