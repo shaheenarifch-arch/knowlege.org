@@ -4,11 +4,10 @@ import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { LangSync } from "../components/LangSync";
 import { Abdullah } from "../components/Abdullah";
+import { SHARE_IMAGE } from "../lib/share-image";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://knowlege.org";
 const DESCRIPTION = "A global learning, Qur'anic research, charity and community platform.";
-// Share image for pages without their own: the home page photo.
-const IMAGE = { url: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=1200&h=630&q=80&auto=format&fit=crop", width: 1200, height: 630, alt: "The Holy Qur'an with an ornate gold cover resting on sand in warm sunlight" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   // "./" is each page's own address (Next.js resolves it). A page with its own openGraph must repeat it.
   // Help: https://nextjs.org/docs/app/api-reference/functions/generate-metadata#opengraph
-  openGraph: { url: "./", siteName: "Knowlege.org", type: "website", images: [IMAGE] },
+  openGraph: { url: "./", siteName: "Knowlege.org", type: "website", images: [SHARE_IMAGE] },
   twitter: { card: "summary_large_image" },
 };
 

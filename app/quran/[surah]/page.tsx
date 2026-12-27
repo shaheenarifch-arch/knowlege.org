@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { surahs, getSurah, ATTRIBUTION } from "../../../lib/surahs";
 import { SurahReader } from "../../../components/SurahReader";
+import { SHARE_IMAGE } from "../../../lib/share-image";
 
 export const dynamicParams = false; // all 114 are prebuilt
 export function generateStaticParams() { return surahs.map(s => ({ surah: String(s.n) })); }
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props) {
   const description = `Read Surah ${s.name} (${s.meaning}), surah ${s.n} of the Qur'an: ${s.verses} verses, ${s.type}. Uthmani Arabic with Pickthall's English translation, verse by verse.`;
   return {
     title, description, alternates: { canonical: `/quran/${s.n}` },
-    openGraph: { url: "./", title, description, type: "article" },
+    openGraph: { images: [SHARE_IMAGE], url: "./", title, description, type: "article" },
     twitter: { card: "summary", title, description },
   };
 }
