@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props) {
   const description = `Read Surah ${s.name} (${s.meaning}), surah ${s.n} of the Qur'an: ${s.verses} verses, ${s.type}. Uthmani Arabic with Pickthall's English translation, verse by verse.`;
   return {
     title, description, alternates: { canonical: `/quran/${s.n}` },
-    openGraph: { title, description, type: "article" },
+    openGraph: { url: "./", title, description, type: "article" },
     twitter: { card: "summary", title, description },
   };
 }

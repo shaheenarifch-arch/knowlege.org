@@ -14,7 +14,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "Knowlege.org", template: "%s | Knowlege.org" },
   description: DESCRIPTION,
-  openGraph: { siteName: "Knowlege.org", type: "website", images: [IMAGE] },
+  // "./" is each page's own address (Next.js resolves it). A page with its own openGraph must repeat it.
+  // Help: https://nextjs.org/docs/app/api-reference/functions/generate-metadata#opengraph
+  openGraph: { url: "./", siteName: "Knowlege.org", type: "website", images: [IMAGE] },
   twitter: { card: "summary_large_image" },
 };
 

@@ -5,7 +5,7 @@ const title = "Read the Qur'an";
 const description = "Read all 114 surahs of the Qur'an free online: Uthmani Arabic text with Marmaduke Pickthall's public-domain English translation, verse by verse.";
 export const metadata = {
   title, description, alternates: { canonical: "/quran" },
-  openGraph: { title, description, type: "website" },
+  openGraph: { url: "./", title, description, type: "website" },
   twitter: { card: "summary", title, description },
 };
 

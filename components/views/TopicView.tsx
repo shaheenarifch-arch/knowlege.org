@@ -20,7 +20,7 @@ export function guideMetadata(locale: Locale, slug: string): Metadata {
   const path = `/knowledge-hub/${slug}`;
   return {
     title: g.title, description: g.summary, alternates: isTranslated(path) ? alternates(locale, path) : { canonical: path },
-    openGraph: { title: g.title, description: g.summary, type: "article", images: [{ url: g.photo.src, width: g.photo.width, height: g.photo.height, alt: g.photo.alt }] },
+    openGraph: { url: "./", title: g.title, description: g.summary, type: "article", images: [{ url: g.photo.src, width: g.photo.width, height: g.photo.height, alt: g.photo.alt }] },
     twitter: { card: "summary_large_image", title: g.title, description: g.summary, images: [g.photo.src] },
   };
 }

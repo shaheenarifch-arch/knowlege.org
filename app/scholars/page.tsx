@@ -5,7 +5,7 @@ export const metadata = {
   title: "Scholar Profiles: The Four Imams and the Six Hadith Compilers",
   description: "Short, sourced profiles of Abu Hanifah, Malik, al-Shafi'i and Ahmad ibn Hanbal, and of al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi, al-Nasa'i and Ibn Majah: dates, teachers, students, major works and why they matter.",
   alternates: { canonical: "/scholars" },
-  openGraph: { title: "Scholar Profiles | Knowlege.org", description: "The four imams of Sunni law and the compilers of the six major hadith collections." },
+  openGraph: { url: "./", title: "Scholar Profiles | Knowlege.org", description: "The four imams of Sunni law and the compilers of the six major hadith collections." },
 };
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://knowlege.org";
