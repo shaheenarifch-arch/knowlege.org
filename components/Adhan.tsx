@@ -3,7 +3,7 @@ import { localHref, type Locale } from "../lib/i18n";
 import { translator } from "../lib/i18n-server";
 import { Rich } from "./Rich";
 
-/** The complete call to prayer (adhan), with transliteration and meaning, for the home page. */
+/** The complete call to prayer (adhan), with transliteration and meaning, for the home page. Opens with a tap. */
 const LINES: Array<{ ar: string; tr: string; en: string; times: number; note?: string; falah?: boolean }> = [
   { ar: "اللَّهُ أَكْبَرُ", tr: "Allāhu akbar", en: "God is the Greatest", times: 4 },
   { ar: "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ", tr: "Ashhadu an lā ilāha illā-llāh", en: "I bear witness that there is no god but God", times: 2 },
@@ -19,10 +19,9 @@ export function Adhan({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
   const lh = (href: string) => localHref(locale, href);
   return <section className="adhan" aria-labelledby="adhan-h">
-    <div className="shell">
+    <details className="shell">
+      <summary><h2 id="adhan-h">{t("The Adhan and its meaning")}</h2></summary>
       <div className="adhanhead">
-        {locale !== "ar" && <span className="ar" lang="ar" dir="rtl">الأذان</span>}
-        <h2 id="adhan-h">{t("The Adhan: the call to prayer")}</h2>
         <p><Rich locale={locale} text={t("Called five times a day from mosques around the world since the time of the Prophet ﷺ, when Bilal ibn Rabah first called it in Madinah ([Sunan Abi Dawud 499](https://sunnah.com/abudawud:499)).")} /></p>
       </div>
       <ol className="adhanlines">
@@ -35,6 +34,6 @@ export function Adhan({ locale = "en" }: { locale?: Locale }) {
         </li>)}
       </ol>
       <p className="hint adhannote"><Rich locale={locale} text={t("The wording varies slightly between schools; see our [prayer guide](/knowledge-hub/salah).")} /></p>
-    </div>
+    </details>
   </section>;
 }

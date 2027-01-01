@@ -21,7 +21,7 @@ const PAGES: Array<[string, string, string]> = [
   ["/prayer-times", "Prayer Times Near Me and Qibla Direction", "Today's Fajr, Dhuhr, Asr, Maghrib and Isha times for your location, the Qibla direction with a live phone compass, and an option to hear the Adhan at each prayer time. Free, private and calculated in your browser."],
   ["/islamic-calendar", "Islamic Calendar: Hijri and Gregorian Dates", "Today's Hijri date beside the Gregorian date, a month view in both calendars, and upcoming key days: Ramadan, Eid al-Fitr, Day of Arafah, Eid al-Adha, Islamic New Year and Ashura."],
   ["/research", "Research Desk", "A free research room: search the Qur'an and the six major hadith collections with references, plus prayer times you can download, Qibla direction, a zakah calculator and surah downloads."],
-  ["/charity", "Verified Charity Directory", "Find reviewed charities for food, education, medical aid, family support, emergency relief and water — verified before listing."],
+  ["/charity", "Verified Charity Directory", "How Knowlege.org will list charities: each one is checked before it appears here. Also read about our planned non-profit foundation."],
   ["/help", "Help Resource Directory", "Free food, housing, education, healthcare, counseling and community services in Massachusetts and across the US, checked against official sources, with urgent crisis numbers."],
   ["/contact", "Contact", "Contact Knowlege.org about source corrections, charity or help listings, the newsletter or privacy requests."],
   ["/write-for-us", "Write for Us: Guest Posts", "Share beneficial knowledge on Knowlege.org. Read the guest post guidelines, submit your article, and track its review status."],
