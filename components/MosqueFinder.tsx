@@ -116,6 +116,7 @@ export function MosqueFinder() {
 
     {place && <section aria-live="polite" aria-busy={state === "busy"}>
       <h2 className="mflist">{t("Mosques by distance")}</h2>
+      <p className="mfstatus">{t("This list can miss some mosques. The Google map above may show one closer to you.")}</p>
       {state === "busy" && <p className="mfstatus">{t("Looking for mosques…")}</p>}
       {state === "failed" && <p className="mfstatus">{t("The mosque list could not load right now. Use the Google Maps link above, or try again in a minute.")} <button type="button" className="mfagain" onClick={() => show(place)}>{t("Try again")}</button></p>}
       {list?.length === 0 && <p className="mfstatus">{t("No mosque is listed within 100 km. Google Maps may know more.")}</p>}
