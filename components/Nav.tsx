@@ -10,7 +10,7 @@ import { MenuAutoClose } from "./MenuAutoClose";
 const GROUPS = [
   ["Qur'an & Hadith", [["/quran", "Qur'an"], ["/hadith", "Hadith"], ["/themes", "Themes"], ["/scholars", "Scholars"]]],
   ["Learn", [["/knowledge-hub", "Knowledge Hub"], ["/research", "Research"], ["/blog", "Reflections"], ["/videos", "Media"]]],
-  ["Prayer & Ramadan", [["/prayer-times", "Prayer times"], ["/ramadan", "Ramadan"], ["/ramadan/tracker", "Ramadan tracker"], ["/islamic-calendar", "Calendar"], ["/holy-sites", "Holy sites"]]],
+  ["Prayer & Ramadan", [["/prayer-times", "Prayer times"], ["/mosques", "Mosques near me"], ["/ramadan", "Ramadan"], ["/ramadan/tracker", "Ramadan tracker"], ["/islamic-calendar", "Calendar"], ["/holy-sites", "Holy sites"]]],
   ["Community", [["/charity", "Charity"], ["/help", "Help"], ["/newsletter", "Newsletter"], ["/write-for-us", "Write for us"]]],
 ] as const;
 
