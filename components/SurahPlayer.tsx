@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LISTEN_KEY, loadListen, RECITERS, saveListen, spanAt, verseAudio, type Listen, type Reciter, type Span } from "../lib/recitation";
+import { LISTEN_KEY, loadListen, RECITERS, saveListen, fits, spanAt, verseAudio, type Listen, type Reciter, type Span } from "../lib/recitation";
 
 /**
  * Listen to a surah verse by verse. The verses themselves are plain server HTML (components/SurahReader.tsx);
@@ -151,7 +151,7 @@ export function SurahPlayer({ surah, name, verses, first, next }: Props) {
     const draw = () => {
       const l = live.current, w = words.current, spans = l.at > 0 ? timing.current?.data[l.at] : undefined;
       if (w && spans) {
-        const i = spanAt(spans, players()[l.use].currentTime * 1000), skip = l.at === 1 && basmalah ? 4 : 0;
+        const a = players()[l.use], i = fits(spans, a.duration) ? spanAt(spans, a.currentTime * 1000) : -1, skip = l.at === 1 && basmalah ? 4 : 0;
         const on = i < 0 ? [] : w.els.slice(skip + spans[i][0], skip + spans[i][1]);
         if (on[0] !== w.on[0] || on.length !== w.on.length) { w.on.forEach(e => e.classList.remove("on")); on.forEach(e => e.classList.add("on")); w.on = on; }
       } else if (w && l.at === 0 && !w.on.length) { w.on = w.els.slice(0, 4); w.on.forEach(e => e.classList.add("on")); }
