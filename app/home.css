@@ -52,10 +52,10 @@
 .hm-new li span{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:var(--mint);font-weight:700}
 /* The Adhan, opens with a tap */
 .home .adhan{padding:64px 22px 0;border:0;background:none;text-align:start}
-.adhanbox{position:relative;max-width:1156px;margin:0 auto}.home .adhan details{border:1px solid #b9c7b6;border-radius:16px;background:#fff}
+.adhanbox{position:relative;display:flex;flex-direction:column;max-width:1156px;margin:0 auto}.home .adhan details{border:1px solid #b9c7b6;border-radius:16px;background:#fff}
 .home .adhan summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;padding:14px 24px;cursor:pointer;list-style:none}.home .adhan summary::-webkit-details-marker{display:none}
 .home .adhan summary h2{flex:1;padding-inline-end:170px;font-size:23px;line-height:1.3}.home .adhan summary::after{content:"";flex:none;width:10px;height:10px;margin-inline-end:6px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}.home .adhan details[open] summary::after{transform:rotate(225deg)}
-.playadhan{position:absolute;top:17px;inset-inline-end:64px;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.playadhan:hover{background:var(--deep)}.playfail{margin:0 0 10px;color:#a32020}
+.playadhan{position:absolute;top:17px;inset-inline-end:64px;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.playadhan:hover{background:var(--deep)}.playfail{order:2;margin:10px 0 0;color:#a32020}
 .home .adhanhead p{max-width:none;padding:0 24px;color:var(--soft)}.home .adhan :is(.adhanhead,.adhannote) a{color:var(--green)}
 .home .adhanlines{max-width:none;margin:16px 0 0;padding:0 24px;gap:0}.home .adhanlines li,.home .adhanlines li.falah{padding:14px 0;border:0;border-top:1px solid #dfe5da;border-radius:0;background:none}
 .home .adhanlines :is(.ar,.en,.tr),.home .adhanlines li.falah :is(.ar,.en){color:var(--ink)}.home .adhanlines li.falah .ar{font-size:clamp(24px,3vw,32px)}.home .adhanlines li.falah .en{font-size:inherit}.home .adhanlines .en small{color:var(--soft)}
