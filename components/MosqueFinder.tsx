@@ -4,7 +4,8 @@ import { useI18n } from "./I18n";
 import { Rich } from "./Rich";
 
 /**
- * Nearest mosques, from OpenStreetMap (free, no key) through the Overpass service.
+ * A Google map of mosques is always shown (free embed, no key); before a place is chosen, Google centres it by itself.
+ * Below it, a list with distances from OpenStreetMap (free, no key) through the Overpass service.
  * Help: https://wiki.openstreetmap.org/wiki/Overpass_API · Data licence: https://www.openstreetmap.org/copyright
  * The place is rounded to about 100 m before it is looked up, and never sent to Knowlege.org.
  */
@@ -93,7 +94,8 @@ export function MosqueFinder() {
 
   const miles = ["US", "GB", "LR"].includes((place?.cc ?? "").toUpperCase());
   const far = (km: number) => { const v = miles ? km / 1.609344 : km, n = v < 10 ? v.toFixed(1) : String(Math.round(v)); return miles ? t("{n} miles", { n }) : t("{n} km", { n }); };
-  const google = place && `https://www.google.com/maps/search/mosque/@${place.lat.toFixed(4)},${place.lon.toFixed(4)},12z`;
+  const google = place ? `https://www.google.com/maps/search/mosque/@${place.lat.toFixed(3)},${place.lon.toFixed(3)},12z` : "https://www.google.com/maps/search/mosques+near+me";
+  const map = `https://maps.google.com/maps?${place ? `q=mosque&ll=${place.lat.toFixed(3)},${place.lon.toFixed(3)}&z=11` : "q=mosques+near+me"}&hl=${locale}&output=embed`;
 
   return <div className="mf">
     <div className="mfask">
@@ -105,9 +107,15 @@ export function MosqueFinder() {
     {options.length > 0 && <ul className="mfopts">{options.map((o, i) => <li key={i}><button type="button" onClick={() => show(o)}>{o.label}</button></li>)}</ul>}
     {status && <p className="mfstatus" role="status">{status}</p>}
 
+    <section>
+      <div className="mfhead"><h2>{place?.name ? <>{t("Mosques near")} <bdi>{place.name.split(",").slice(0, 2).join(",")}</bdi></> : t("Mosques near you")}</h2>
+        <a href={google} target="_blank" rel="noopener noreferrer">{t("See them on Google Maps")}</a></div>
+      {/* The key makes a new frame for each place, so the browser's Back button still leaves the page. */}
+      <iframe key={map} className="mfmap" src={map} title={t("Google map of mosques")} referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+    </section>
+
     {place && <section aria-live="polite" aria-busy={state === "busy"}>
-      <div className="mfhead"><h2>{place.name ? <>{t("Mosques near")} <bdi>{place.name.split(",").slice(0, 2).join(",")}</bdi></> : t("Mosques near you")}</h2>
-        <a href={google!} target="_blank" rel="noopener noreferrer">{t("See them on Google Maps")}</a></div>
+      <h2 className="mflist">{t("Mosques by distance")}</h2>
       {state === "busy" && <p className="mfstatus">{t("Looking for mosques…")}</p>}
       {state === "failed" && <p className="mfstatus">{t("The mosque list could not load right now. Use the Google Maps link above, or try again in a minute.")} <button type="button" className="mfagain" onClick={() => show(place)}>{t("Try again")}</button></p>}
       {list?.length === 0 && <p className="mfstatus">{t("No mosque is listed within 100 km. Google Maps may know more.")}</p>}
@@ -118,6 +126,6 @@ export function MosqueFinder() {
       </li>)}</ol>}
     </section>}
 
-    <p className="hint"><Rich locale={locale} text={t("Distances are in a straight line. Mosques come from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors and some may be missing: [add your mosque](https://www.openstreetmap.org/fixthemap). Please check prayer times with the mosque before you travel. Your location is rounded and used only for this search; it is never sent to Knowlege.org.")} /></p>
+    <p className="hint"><Rich locale={locale} text={t("The map is from Google Maps. The list comes from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, with distances in a straight line, and some mosques may be missing: [add your mosque](https://www.openstreetmap.org/fixthemap). Please check prayer times with the mosque before you travel. Your location is rounded and sent only to these two services for this search, never to Knowlege.org. [Privacy](/privacy)")} /></p>
   </div>;
 }
