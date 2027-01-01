@@ -38,6 +38,7 @@ export default function Page() {
       <h2 id="tt-h">Your Ramadan timetable</h2>
       <p className="lead">Tap a city or type your own. Boston is shown first.</p>
       <RamadanTimetable />
+      <p style={{ marginTop: 18 }}><Link className="btn primary" href="/ramadan/tracker">Open my Ramadan tracker</Link></p>
     </section>
 
     <section className="section" aria-labelledby="dates-h">

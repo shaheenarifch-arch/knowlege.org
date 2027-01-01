@@ -16,7 +16,7 @@ export function parsePath(pathname: string): { locale: Locale; path: string } {
   return isIntl(seg) ? { locale: seg, path: pathname.slice(3) || "/" } : { locale: "en", path: pathname };
 }
 
-const TRANSLATED = /^\/($|prayer-times$|new-to-islam($|\/))/;
+const TRANSLATED = /^\/($|prayer-times$|ramadan\/tracker$|new-to-islam($|\/))/;
 /** Knowledge Hub guides with Urdu and Arabic text in content/i18n/guides. */
 export const HUB_TRANSLATED = ["fasting", "salah/prayer-times", "salah/travel-prayer"];
 export const isTranslated = (path: string) => TRANSLATED.test(path) || HUB_TRANSLATED.some(g => path === `/knowledge-hub/${g}`);

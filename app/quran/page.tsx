@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContinueListening } from "../../components/SurahPlayer";
 import { surahs, TOTAL_VERSES, ATTRIBUTION } from "../../lib/surahs";
 import { SHARE_IMAGE } from "../../lib/share-image";
 
@@ -15,9 +16,10 @@ export default function Page() {
     <span className="tag">{surahs.length} surahs · {TOTAL_VERSES.toLocaleString("en-US")} verses</span>
     <h1>Read the Qur'an</h1>
     <p className="lead">Choose a surah to read its Arabic text with an English translation, verse by verse. Every verse links to Quran.com so you can check it at the source.</p>
+    <ContinueListening names={surahs.map(s => s.name)} />
     <div className="notice">{ATTRIBUTION}. The text is shown exactly as published by the source. A translation conveys meaning only; it is not the Qur'an itself.</div>
     <p className="help">
-      How to use: pick a surah below, then scroll through its verses. Use the verse number to share a link to one verse.
+      How to use: pick a surah below, then read, or tap Listen to hear it verse by verse. Use the verse number to share a link to one verse.
       Looking for a word or theme? <Link href="/research">Search the Qur'an</Link>. About this text: <Link href="/about#sources">How we use sources</Link>.
       Meccan and Medinan labels follow the common Tanzil listing; scholars differ on a few surahs.
     </p>
