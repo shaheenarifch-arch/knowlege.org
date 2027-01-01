@@ -69,4 +69,4 @@
 .home .ptlist{grid-template-columns:repeat(3,minmax(0,1fr))}.home .ptlist time,.home .ptlist li.sun time{font-size:16px}
 .hm-rtext h2,.hm-newtext h2{font-size:28px}.hm-count{flex:1 1 100%}
 }
-@media(max-width:520px){.home .adhan summary{align-items:flex-start;min-height:128px;padding-top:20px}.home .adhan summary h2{padding-inline-end:0}.home .adhan summary::after{margin-top:8px}.playadhan{top:64px;inset-inline-start:24px;inset-inline-end:auto}.hm-new ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.home .adhan summary{align-items:flex-start;min-height:138px;padding-top:20px}.home .adhan summary h2{padding-inline-end:0;font-size:20px;line-height:1.4}.home .adhan summary::after{margin-top:8px}.playadhan{top:76px;inset-inline-start:24px;inset-inline-end:auto}.hm-new ol{grid-template-columns:minmax(0,1fr)}}
