@@ -69,7 +69,7 @@ type Times = Record<(typeof NAMES)[number][0], Date>;
 type AdhanLib = typeof import("adhan");
 
 export function PrayerTimes({ compact = false }: { compact?: boolean }) {
-  const { t, lh, fwd, locale } = useI18n();
+  const { t, lh, locale } = useI18n();
   const [s, setS] = useState<Settings | null>(null);
   const [lib, setLib] = useState<AdhanLib | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -78,6 +78,7 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
   const [results, setResults] = useState<Array<Loc & { label: string }>>([]);
   const [playing, setPlaying] = useState(false);
   const [heading, setHeading] = useState<number | null>(null);
+  const [picking, setPicking] = useState(false); // home page: is "Change city" open
   const audio = useRef<HTMLAudioElement | null>(null);
   const played = useRef<Set<string>>(new Set());
 
@@ -88,7 +89,7 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
 
   const setLocation = useCallback((loc: Loc) => {
     setS(prev => { const n = { ...(prev ?? load()), loc, ...((prev?.auto ?? true) ? { method: methodFor(loc.cc), madhab: madhabFor(loc.cc) } : {}) }; store(n); return n; });
-    setResults([]); setQuery(""); setStatus("");
+    setResults([]); setQuery(""); setStatus(""); setPicking(false);
   }, []);
 
   const locate = useCallback(() => {
@@ -202,28 +203,30 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
 
     <div className="pthead">
       <div>
-        <h2>{compact ? t("Today's prayer times") : t("Prayer times")}</h2>
-        <p className="ptloc">{s.loc ? <>📍 {s.loc.name}</> : t("Set your location to see today's times.")}</p>
+        <h2>{!compact ? t("Prayer times") : next ? t("Next prayer: {prayer} at {time}", { prayer: t(NAMES.find(n => n[0] === next.key)![1]), time: fmt(next.at) }) : t("Today's prayer times")}</h2>
+        <p className="ptloc">{s.loc ? <>{!compact && "📍 "}<bdi>{s.loc.name}</bdi>{compact && next && <> · {hh > 0 ? t("in {hh} h {mm} min", { hh, mm }) : t("in {mm} min", { mm })}</>}</> : t("Set your location to see today's times.")}</p>
       </div>
       <div className="ptlocate">
-        <button type="button" className="btn primary" onClick={locate}>{s.loc ? t("Update my location") : t("Use my location")}</button>
+        {compact && s.loc && <button type="button" className="btn" aria-expanded={picking} onClick={() => setPicking(!picking)}>{t("Change city")}</button>}
+        {(!compact || !s.loc || picking) && <button type="button" className="btn primary" onClick={locate}>{s.loc ? t("Update my location") : t("Use my location")}</button>}
+        {compact && <Link className="btn" href={lh("/prayer-times")}>{t("Qibla and Adhan sound")}</Link>}
       </div>
     </div>
 
-    <form className="ptsearch" onSubmit={search} role="search">
+    {(!compact || !s.loc || picking) && <form className="ptsearch" onSubmit={search} role="search">
       <label className="sr" htmlFor={compact ? "pt-q-c" : "pt-q"}>{t("Search for a city")}</label>
       <input id={compact ? "pt-q-c" : "pt-q"} value={query} onChange={e => setQuery(e.target.value)} placeholder={t("…or search a city (e.g. Boston, Lahore, London)")} maxLength={80} />
       <button className="btn" type="submit">{t("Search")}</button>
-    </form>
+    </form>}
     {results.length > 0 && <ul className="ptresults">{results.map((r, i) => <li key={i}><button type="button" onClick={() => setLocation(r)}>{r.label}</button></li>)}</ul>}
     {status && <p className="hint ptstatus" role="status">{status}</p>}
 
     {calc && next && <>
-      {zone && <p className="ptzone">🕒 {zone}</p>}
+      {!compact && <>{zone && <p className="ptzone">🕒 {zone}</p>}
       <div className="ptnext" aria-live="polite">
         <span>{t("Next:")} <b>{t(NAMES.find(n => n[0] === next.key)![1])}</b> {t("at")} {fmt(next.at)}</span>
         <span className="ptcount">{hh > 0 ? t("in {hh} h {mm} min", { hh, mm }) : t("in {mm} min", { mm })}</span>
-      </div>
+      </div></>}
       <ol className="ptlist">
         {NAMES.map(([k, en, ar]) => <li key={k} className={`${next.key === k && next.at === calc.today[k] ? "next" : ""} ${k === "sunrise" ? "sun" : ""}`}>
           <span className="ar" lang="ar" dir="rtl">{ar}</span>
@@ -233,7 +236,7 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
       </ol>
       {!compact && <p className="hint">{t("Sunrise is shown so you know when the time for Fajr ends; it is not a prayer.")}</p>}
 
-      <div className="ptrow">
+      {!compact && <><div className="ptrow">
         <div className="qibla">
           <h3>{t("Qibla direction")}</h3>
           <div className="dial" aria-hidden>
@@ -252,12 +255,11 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
             <span>{t("Play the Adhan at each prayer time")}</span>
           </label>
           <button type="button" className="btn" onClick={test}>{playing ? t("■ Stop") : t("▶ Test the Adhan")}</button>
-          {/* The home page widget has no credit line; the credit is on /prayer-times and /terms, as the licence requires. */}
-          {!compact && <small className="hint">{t("Works while Knowlege.org is open in a browser tab (it can be in the background). Browsers do not allow websites to play sound once they are closed.")} {t(AUDIO.credit)}, <a href={AUDIO.licenseUrl} target="_blank" rel="noopener noreferrer">{AUDIO.license}</a>{t(", via")} <a href={AUDIO.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</small>}
+          <small className="hint">{t("Works while Knowlege.org is open in a browser tab (it can be in the background). Browsers do not allow websites to play sound once they are closed.")} {t(AUDIO.credit)}, <a href={AUDIO.licenseUrl} target="_blank" rel="noopener noreferrer">{AUDIO.license}</a>{t(", via")} <a href={AUDIO.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</small>
         </div>
       </div>
 
-      <details className="ptsettings" open={!compact || undefined}>
+      <details className="ptsettings" open>
         <summary>{t("Calculation settings")}</summary>
         <label>{t("Method")}
           <select value={s.method} onChange={e => update({ method: e.target.value as Method, auto: false })}>
@@ -271,10 +273,9 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
           </select>
         </label>
         <small className="hint"><Rich locale={locale} text={t("We pick the method most used in your country; your local mosque's timetable is the final word. [How times are calculated](/prayer-times#methods)")} /></small>
-      </details>
+      </details></>}
     </>}
 
-    {compact && <p className="ptmore"><Link href={lh("/prayer-times")}>{t("Full prayer times, Qibla and settings")} {fwd}</Link></p>}
-    {compact ? <small className="hint"><Link href={lh("/prayer-times")}>{t("How your location is used")}</Link></small> : <small className="hint"><Rich locale={locale} text={t("Your location stays in this browser and is never sent to Knowlege.org. City search and place names are looked up with [Open-Meteo](https://open-meteo.com/) and [BigDataCloud](https://www.bigdatacloud.com/). [Privacy](/privacy)")} /></small>}
+    {compact ? (!s.loc || picking) && <small className="hint"><Link href={lh("/prayer-times")}>{t("How your location is used")}</Link></small> : <small className="hint"><Rich locale={locale} text={t("Your location stays in this browser and is never sent to Knowlege.org. City search and place names are looked up with [Open-Meteo](https://open-meteo.com/) and [BigDataCloud](https://www.bigdatacloud.com/). [Privacy](/privacy)")} /></small>}
   </div>;
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { ramadanDates } from "../lib/ramadan";
 import { useI18n } from "./I18n";
 
 /**
@@ -9,10 +10,6 @@ import { useI18n } from "./I18n";
  * During Ramadan it opens on Makkah live, where Isha and Taraweeh are shown live every night.
  * Help: https://developers.google.com/youtube/player_parameters
  */
-
-/** First day of Ramadan 1448 AH (expected). Change this one line if the moon sighting moves it. */
-const RAMADAN_START = "2027-02-08";
-const RAMADAN_DAYS = 30;
 
 const QURAN_TV = { name: "KSA Qur'an TV", url: "https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA" };
 const SUNNAH_TV = { name: "KSA Sunnah TV", url: "https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw" };
@@ -39,9 +36,7 @@ const DUAS: Channel = { key: "duas", label: "Duas", ar: "دعاء", live: false,
 const TARAWEEH_REPLAY: Channel = { key: "taraweeh", label: "Taraweeh replay", ar: "التراويح", live: false, id: "PL2L3fSFvuWBU2XahLtNiYxgOST3YM_lA6", thumb: "8xhPODGSpQQ", source: QURAN_TV, about: "Isha and Taraweeh prayers from Masjid al-Haram, recorded last Ramadan (1447 AH)." };
 
 function inRamadan(now: Date) {
-  const [y, m, d] = RAMADAN_START.split("-").map(Number);
-  const start = new Date(y, m - 1, d);
-  const end = new Date(y, m - 1, d + RAMADAN_DAYS);
+  const { start, end } = ramadanDates();
   return now >= start && now < end;
 }
 
@@ -141,14 +136,6 @@ export function QuranTV() {
 
   return <section className="qtv" aria-labelledby="qtv-h" ref={section}>
     <div className="shell">
-      <div className="qtvhead">
-        <span className="tag">{ramadan ? t("Ramadan Mubarak") : t("Knowlege TV")}</span>
-        <h2 id="qtv-h">{ramadan ? t("Live Taraweeh from Makkah") : t("Tilawat-e-Qur'an and live from the Haramain")}</h2>
-        <p>{ramadan
-          ? t("Watch Isha and Taraweeh live from Masjid al-Haram every night of Ramadan, or replay last year's prayers.")
-          : t("Listen to the Imams of Masjid al-Haram recite the Qur'an, or watch live from Makkah and Madinah.")}</p>
-      </div>
-
       <div className="qtvscreen">
         {playing
           ? <iframe ref={frame} key={`${current.key}-${attempt}`} src={embedUrl(current, origin, attempt, loadMuted)} title={`${label} — ${current.source.name}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
@@ -160,6 +147,9 @@ export function QuranTV() {
         {playing && muted && <button type="button" className="qtvsound" onClick={soundOn}>{t("🔊 Tap for sound")}</button>}
       </div>
 
+      <div className="qtvside">
+      <h2 id="qtv-h">{ramadan ? t("Live Taraweeh from Makkah") : t("Tilawat-e-Qur'an and live from the Haramain")}</h2>
+      <p className="qtvabout">{t(current.about)}</p>
       {notice && <p className="qtvnotice" role="status">{notice}</p>}
 
       <div className="qtvtabs" role="group" aria-label={t("Choose what to watch")}>
@@ -170,7 +160,7 @@ export function QuranTV() {
         </button>)}
       </div>
 
-      <p className="qtvabout">{t(current.about)}</p>
+      </div>
     </div>
   </section>;
 }
