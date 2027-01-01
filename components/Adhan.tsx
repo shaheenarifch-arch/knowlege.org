@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { localHref, type Locale } from "../lib/i18n";
 import { translator } from "../lib/i18n-server";
+import { PlayAdhan } from "./PlayAdhan";
 import { Rich } from "./Rich";
 
 /** The complete call to prayer (adhan), with transliteration and meaning, for the home page. Opens with a tap. */
@@ -19,7 +20,8 @@ export function Adhan({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
   const lh = (href: string) => localHref(locale, href);
   return <section className="adhan" aria-labelledby="adhan-h">
-    <details className="shell">
+    <div className="adhanbox"><PlayAdhan />
+    <details>
       <summary><h2 id="adhan-h">{t("The Adhan and its meaning")}</h2></summary>
       <div className="adhanhead">
         <p><Rich locale={locale} text={t("Called five times a day from mosques around the world since the time of the Prophet ﷺ, when Bilal ibn Rabah first called it in Madinah ([Sunan Abi Dawud 499](https://sunnah.com/abudawud:499)).")} /></p>
@@ -34,6 +36,6 @@ export function Adhan({ locale = "en" }: { locale?: Locale }) {
         </li>)}
       </ol>
       <p className="hint adhannote"><Rich locale={locale} text={t("The wording varies slightly between schools; see our [prayer guide](/knowledge-hub/salah).")} /></p>
-    </details>
+    </details></div>
   </section>;
 }
