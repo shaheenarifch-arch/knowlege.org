@@ -1,10 +1,11 @@
 name: Weekly Qur'an reflection
 
-# Fridays 08:00 UTC. Writes one reflection from fetched Qur'an verses and hadith (six books)
+# Fridays 08:00 UTC, only from Feb 1 to Mar 30, 2027 (first run Feb 5, last run Mar 26).
+# To run it in another period, change the cron months and the two dates in "Check dates". Writes one reflection from fetched Qur'an verses and hadith (six books)
 # and opens it as a pull request for review. Nothing is published until the PR is merged.
 on:
   schedule:
-    - cron: "0 8 * * 5"
+    - cron: "0 8 * 2,3 5"
   workflow_dispatch:
     inputs:
       theme:
@@ -23,6 +24,15 @@ jobs:
   post:
     runs-on: ubuntu-latest
     steps:
+      - name: Check dates
+        id: window
+        run: |
+          today=$(date -u +%Y%m%d)
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ] || { [ "$today" -ge 20270201 ] && [ "$today" -le 20270330 ]; }; then
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Outside Feb 1 to Mar 30, 2027; skipping."
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -30,6 +40,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Write reflection
         id: post
+        if: steps.window.outputs.open == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
