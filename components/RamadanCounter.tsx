@@ -33,7 +33,7 @@ export function RamadanCounter() {
     {!begun && <div className="hm-count" role="timer" aria-live="off">{parts.map(([n, unit]) => <div key={unit}><b>{n}</b><span>{t(unit)}</span></div>)}</div>}
     <div className="hm-btns">
       <Link className="hm-btn cream" href="/ramadan">{t("Sehri and iftar times")}</Link>
-      <Link className="hm-btn line" href={lh("/knowledge-hub/fasting")}>{t("Fasting guide")}</Link>
+      <Link className="hm-btn line" href={lh("/ramadan/tracker")}>{t("My Ramadan tracker")}</Link>
     </div>
   </div></section>;
 }

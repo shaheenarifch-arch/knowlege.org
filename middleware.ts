@@ -40,4 +40,4 @@ export function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/", "/prayer-times", "/new-to-islam", "/new-to-islam/:path*", "/knowledge-hub/:path*"] };
+export const config = { matcher: ["/", "/prayer-times", "/ramadan/tracker", "/new-to-islam", "/new-to-islam/:path*", "/knowledge-hub/:path*"] };

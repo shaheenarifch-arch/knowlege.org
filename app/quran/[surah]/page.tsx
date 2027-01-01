@@ -1,6 +1,8 @@
 import Link from "next/link";
+import "@fontsource/amiri-quran/400.css"; // free (OFL) font with every Qur'anic mark
 import { notFound } from "next/navigation";
 import { surahs, getSurah, ATTRIBUTION } from "../../../lib/surahs";
+import { SurahPlayer } from "../../../components/SurahPlayer";
 import { SurahReader } from "../../../components/SurahReader";
 import { SHARE_IMAGE } from "../../../lib/share-image";
 
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: Props) {
   const s = getSurah((await params).surah);
   if (!s) return {};
   const title = `Surah ${s.name} (${s.meaning}) · Qur'an ${s.n}`;
-  const description = `Read Surah ${s.name} (${s.meaning}), surah ${s.n} of the Qur'an: ${s.verses} verses, ${s.type}. Uthmani Arabic with Pickthall's English translation, verse by verse.`;
+  const description = `Read and listen to Surah ${s.name} (${s.meaning}), surah ${s.n} of the Qur'an: ${s.verses} verses, ${s.type}. Uthmani Arabic with Pickthall's English translation, verse by verse.`;
   return {
     title, description, alternates: { canonical: `/quran/${s.n}` },
     openGraph: { images: [SHARE_IMAGE], url: "./", title, description, type: "article" },
@@ -26,6 +28,7 @@ export default async function Page({ params }: Props) {
   const s = getSurah((await params).surah);
   if (!s) notFound();
   const prev = getSurah(s.n - 1), next = getSurah(s.n + 1);
+  const first = surahs.slice(0, s.n - 1).reduce((sum, x) => sum + x.verses, 1); // this surah's first verse, counted from the start of the Qur'an
   const url = `${SITE}/quran/${s.n}`;
   const schema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE },
@@ -45,10 +48,11 @@ export default async function Page({ params }: Props) {
     <div className="notice">{ATTRIBUTION}. Arabic text from the <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">Tanzil Project</a>. Shown exactly as published; a translation conveys meaning only.</div>
     <p className="help">
       Each verse shows the Arabic first, then the English. Tap a verse number to get a link to that verse, or "Read on Quran.com"
-      to compare other translations and listen to recitation. <Link href="/research">Search the Qur'an</Link> ·{" "}
+      to compare other translations. <Link href="/research">Search the Qur'an</Link> ·{" "}
       <Link href="/about#sources">How we use sources</Link>
     </p>
     {pager}
+    <SurahPlayer key={s.n} surah={s.n} name={s.name} verses={s.verses} first={first} next={next && { n: next.n, name: next.name }} />
     <section className="section"><SurahReader surah={s.n} /></section>
     {pager}
   </main>;
