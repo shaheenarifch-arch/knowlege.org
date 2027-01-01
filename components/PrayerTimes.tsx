@@ -204,6 +204,7 @@ export function PrayerTimes({ compact = false }: { compact?: boolean }) {
       <div className="ptlocate">
         {compact && s.loc && <button type="button" className="btn" aria-expanded={picking} onClick={() => setPicking(!picking)}>{t("Change city")}</button>}
         {(!compact || !s.loc || picking) && <button type="button" className="btn primary" onClick={locate}>{s.loc ? t("Update my location") : t("Use my location")}</button>}
+        {compact && <Link className="btn mosque" href={lh("/mosques")}>{t("Find a mosque near me")}</Link>}
         {compact && <Link className="btn" href={lh("/prayer-times")}>{t("Qibla and Adhan sound")}</Link>}
       </div>
     </div>
