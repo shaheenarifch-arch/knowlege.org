@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { QuranTV } from "../../components/QuranTV";
 import { HADITH_CARDS } from "../../lib/hadith-cards";
 
 export const metadata = {
@@ -18,6 +19,8 @@ export default function Page() {
     <span className="tag">Video &amp; Podcast Library</span>
     <h1>Video &amp; Podcast Library</h1>
     <p className="lead">Curated, permitted videos, podcasts, lecture series and transcripts. The Knowlege.org YouTube channel will publish new Qur'an recitation, hadith Shorts and clips every day.</p>
+
+    <QuranTV />
 
     <section className="vmission">
       <h2>Our channel, for the sake of knowledge</h2>

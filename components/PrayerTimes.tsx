@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ADHAN_AUDIO as AUDIO } from "../lib/adhan-audio";
 import { useI18n } from "./I18n";
 import { Rich } from "./Rich";
 
@@ -17,12 +18,6 @@ interface Settings { loc: Loc | null; method: Method; madhab: Madhab; adhan: boo
 
 const KEY = "knowlege.prayer.v1";
 const KAABAH = { lat: 21.4225, lon: 39.8262 };
-const AUDIO = {
-  src: "https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
-  credit: "Adhan recording: Aaqib Azeez, uploaded by Atcovi",
-  license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-  source: "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
-};
 const METHODS: Array<[Method, string]> = [
   ["MuslimWorldLeague", "Muslim World League"], ["NorthAmerica", "ISNA (North America)"], ["UmmAlQura", "Umm al-Qura (Makkah)"],
   ["Karachi", "University of Islamic Sciences, Karachi"], ["Egyptian", "Egyptian General Authority"], ["Dubai", "Dubai"], ["Kuwait", "Kuwait"],

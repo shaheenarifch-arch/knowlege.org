@@ -72,6 +72,6 @@ export function HijriCalendar() {
     </div>
     <h3>Coming up</h3>
     <ul className="upcoming">{upcoming.map(u => <li key={u.name}><strong>{u.name}</strong> — {gLabel(u.g)} <small>({hLabel(u.h)})</small></li>)}</ul>
-    <p className="meta">Large numbers are Gregorian dates; small gold numbers are Hijri dates (Umm al-Qura calculation). The start of Ramadan and the Eids depend on local moon sighting and may differ by a day — confirm with your local mosque. <a href="/knowledge-hub/fasting" style={{ textDecoration: "underline" }}>Fasting guide</a></p>
+    <p className="meta">Large numbers are Gregorian dates; small green numbers are Hijri dates (Umm al-Qura calculation). The start of Ramadan and the Eids depend on local moon sighting and may differ by a day — confirm with your local mosque. <a href="/knowledge-hub/fasting" style={{ textDecoration: "underline" }}>Fasting guide</a></p>
   </div>;
 }

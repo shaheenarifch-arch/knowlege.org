@@ -341,5 +341,8 @@
  "The Adhan and its meaning": "اذان اور اس کا مطلب",
  "Next prayer: {prayer} at {time}": "اگلی نماز: {prayer}، {time}",
  "Change city": "شہر بدلیں",
- "Qibla and Adhan sound": "قبلہ اور اذان کی آواز"
+ "Qibla and Adhan sound": "قبلہ اور اذان کی آواز",
+ "Play Adhan": "اذان سنیں",
+ "Stop": "بند کریں",
+ "The Adhan could not play. Please try again.": "اذان نہیں چل سکی۔ براہِ کرم دوبارہ کوشش کریں۔"
 }
