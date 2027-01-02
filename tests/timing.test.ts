@@ -15,7 +15,7 @@ for (const r of RECITERS.filter(r => r.words)) {
       assert.equal(new Set(lit).size, lit.length, where);
       w.forEach((x, i) => { if (letter.test(x)) assert(lit.includes(i), `${where} word ${i}`); });
       assert(Math.max(...lit) < w.length, where);
-      spans.forEach((z, i) => { assert(z[3] > z[2] && letter.test(w.slice(z[0], z[1]).join("")), where); if (i) assert(z[2] >= spans[i - 1][3] - 1, where); assert.equal(spanAt(spans, (z[2] + z[3]) / 2), i, where); });
+      spans.forEach((z, i) => { assert(z[3] > z[2] && letter.test(w.slice(z[0], z[1]).join("")), where); if (i) { assert(z[2] >= spans[i - 1][3] - 1, where); assert(z[2] - spans[i - 1][3] <= (r.id === "husary" ? 2500 : 2000), `${where} repeated phrase`); } assert.equal(spanAt(spans, (z[2] + z[3]) / 2), i, where); });
       verses++; words += lit.length;
     }
   }
