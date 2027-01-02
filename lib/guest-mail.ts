@@ -99,3 +99,19 @@ ${p.editor_note ? `<p>The editor's reason:</p>${quote(p.editor_note)}` : ""}
 <p>Please share it with family and friends. May Allah reward you for spreading beneficial knowledge.</p>`));
   return false;
 }
+
+/** Editor(s): a question or feedback from the Path to Success (/new-to-islam). Replying writes to the visitor when they left an email. */
+export async function mailPathFeedback(d: { kind: "question" | "final"; step: string; message: string; helped: string; unclear: string; rating?: number; wantsMentor: boolean; location: string; email: string; completed?: number }) {
+  const final = d.kind === "final";
+  const part = (label: string, text: string) => text.trim() ? `<p style="margin-bottom:4px"><strong>${label}</strong></p>${quote(text)}` : "";
+  const facts = [
+    d.rating ? `Rating: ${d.rating} out of 5` : "", d.completed !== undefined ? `Milestones completed: ${d.completed} of 12` : "",
+    d.wantsMentor ? "<strong>Would like help finding a mentor or a local mosque</strong>" : "", d.location ? `Location: ${esc(d.location)}` : "",
+    d.email ? `Email: ${esc(d.email)}` : "No email left, so no reply is possible",
+  ].filter(Boolean).join("<br>");
+  const html = layout(final ? "Path to Success feedback" : "Question on the Path to Success", `
+${final ? "" : `<p>Milestone: <a href="${await siteUrl()}/new-to-islam/${esc(d.step)}">${esc(d.step)}</a></p>`}
+<p>${facts}</p>${part(final ? "Question or comment" : "Message", d.message)}${part("What helped most", d.helped)}${part("Still unclear, or to add", d.unclear)}`);
+  const subject = final ? `Path to Success feedback${d.wantsMentor ? ": mentor requested" : ""}` : `Path to Success question: ${d.step}`;
+  return Promise.all((await editors()).map(e => send(e, subject, html, d.email || undefined)));
+}

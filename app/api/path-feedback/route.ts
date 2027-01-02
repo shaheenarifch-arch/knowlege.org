@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "../../../lib/db";
+import { guestDb } from "../../../lib/guest-posts";
+import { mailPathFeedback } from "../../../lib/guest-mail";
 
 /** Questions and feedback from the New to Islam "Path to Success" (/new-to-islam). */
 const Schema = z.object({
@@ -17,12 +18,13 @@ const Schema = z.object({
   website: z.string().max(0).optional(), // honeypot: must stay empty
 });
 
-let ready = false;
-async function ensureTable(sql: ReturnType<typeof db>) {
-  if (ready) return;
-  await sql`CREATE TABLE IF NOT EXISTS path_feedback(id UUID PRIMARY KEY,kind TEXT NOT NULL,step TEXT NOT NULL,message TEXT,helped TEXT,unclear TEXT,rating INT,wants_mentor BOOLEAN DEFAULT false,location TEXT,email TEXT,completed INT,status TEXT DEFAULT 'NEW',created_at TIMESTAMPTZ DEFAULT now())`;
-  ready = true;
-}
+// Saved in Cloudflare D1, in the same database as the newsletter (binding "NEWSLETTER_DB" in wrangler.jsonc).
+// To read it: npx wrangler d1 execute newsletter --remote --command "SELECT * FROM path_feedback ORDER BY created_at DESC"
+// Help: https://developers.cloudflare.com/d1/
+const TABLE = `CREATE TABLE IF NOT EXISTS path_feedback (id TEXT PRIMARY KEY, kind TEXT NOT NULL, step TEXT NOT NULL, message TEXT, helped TEXT,
+  unclear TEXT, rating INTEGER, wants_mentor INTEGER NOT NULL DEFAULT 0, location TEXT, email TEXT, completed INTEGER,
+  status TEXT NOT NULL DEFAULT 'NEW', created_at TEXT NOT NULL DEFAULT (datetime('now')))`;
+const MAX_EMAILS_PER_HOUR = 30; // a flood of messages is still saved, but does not fill the inbox
 
 export async function POST(req: Request) {
   const parsed = Schema.safeParse(await req.json().catch(() => null));
@@ -30,16 +32,20 @@ export async function POST(req: Request) {
   const d = parsed.data;
   if (d.kind === "question" && d.message.trim().length < 3) return NextResponse.json({ error: "EMPTY_MESSAGE" }, { status: 400 });
   try {
-    const sql = db();
-    await ensureTable(sql);
-    await sql`INSERT INTO path_feedback (id,kind,step,message,helped,unclear,rating,wants_mentor,location,email,completed)
-      VALUES (gen_random_uuid(),${d.kind},${d.step},${d.message},${d.helped},${d.unclear},${d.rating ?? null},${d.wantsMentor},${d.location},${d.email.toLowerCase()},${d.completed ?? null})`;
-    if (process.env.FEEDBACK_WEBHOOK_URL) {
-      await fetch(process.env.FEEDBACK_WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ event: "path.feedback", ...d, website: undefined }) }).catch(() => undefined);
-    }
+    const db = await guestDb();
+    await db.prepare(TABLE).bind().run();
+    await db.prepare(`INSERT INTO path_feedback (id,kind,step,message,helped,unclear,rating,wants_mentor,location,email,completed)
+      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)`)
+      .bind(crypto.randomUUID(), d.kind, d.step, d.message, d.helped, d.unclear, d.rating ?? null, d.wantsMentor ? 1 : 0, d.location, d.email.toLowerCase(), d.completed ?? null).run();
+    // It is saved by now, so an email problem must not tell the visitor that it was lost.
+    try {
+      const recent = await db.prepare("SELECT COUNT(*) AS n FROM path_feedback WHERE created_at > datetime('now','-1 hour')").bind().first<{ n: number }>();
+      if ((recent?.n ?? 0) <= MAX_EMAILS_PER_HOUR) await mailPathFeedback(d);
+    } catch (e) { console.error("path feedback email failed", e); }
     return NextResponse.json({ ok: true });
   } catch (e) {
     // The page falls back to a pre-filled email when this fails.
-    return NextResponse.json({ error: e instanceof Error ? e.message : "FEEDBACK_FAILED" }, { status: 503 });
+    console.error("path feedback failed", e);
+    return NextResponse.json({ error: "FEEDBACK_FAILED" }, { status: 503 });
   }
 }
