@@ -432,6 +432,9 @@
  "Directions": "راستہ",
  "{n} miles": "{n} میل",
  "{n} km": "{n} کلومیٹر",
- "Distances are in a straight line. Mosques come from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors and some may be missing: [add your mosque](https://www.openstreetmap.org/fixthemap). Please check prayer times with the mosque before you travel. Your location is rounded and used only for this search; it is never sent to Knowlege.org.": "فاصلہ سیدھی لکیر میں ہے۔ مساجد کی معلومات [OpenStreetMap](https://www.openstreetmap.org/copyright) کے رضاکاروں سے ہیں اور کچھ رہ سکتی ہیں: [اپنی مسجد شامل کریں](https://www.openstreetmap.org/fixthemap)۔ جانے سے پہلے مسجد سے نماز کے اوقات معلوم کر لیں۔ آپ کا مقام تقریبی کر کے صرف اسی تلاش کے لیے استعمال ہوتا ہے؛ Knowlege.org کو کبھی نہیں بھیجا جاتا۔",
+ "Google map of mosques": "گوگل کا نقشہ: مساجد",
+ "Mosques by distance": "فاصلے کے لحاظ سے مساجد",
+ "This list can miss some mosques. The Google map above may show one closer to you.": "اس فہرست میں کچھ مساجد شامل نہیں ہو سکتیں۔ اوپر گوگل کے نقشے پر آپ کو اس سے قریب مسجد مل سکتی ہے۔",
+ "The map is from Google Maps. The list comes from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, with distances in a straight line, and some mosques may be missing: [add your mosque](https://www.openstreetmap.org/fixthemap). Please check prayer times with the mosque before you travel. Your location is rounded and sent only to these two services for this search, never to Knowlege.org. [Privacy](/privacy)": "نقشہ گوگل میپس کا ہے۔ فہرست [OpenStreetMap](https://www.openstreetmap.org/copyright) کے رضاکاروں سے ہے، فاصلہ سیدھی لکیر میں ہے، اور کچھ مساجد رہ سکتی ہیں: [اپنی مسجد شامل کریں](https://www.openstreetmap.org/fixthemap)۔ جانے سے پہلے مسجد سے نماز کے اوقات معلوم کر لیں۔ آپ کا مقام تقریبی کر کے اس تلاش کے لیے صرف انہی دو سروسز کو بھیجا جاتا ہے، Knowlege.org کو کبھی نہیں۔ [رازداری](/privacy)",
  "Mosques near you": "آپ کے قریب مساجد"
 }

@@ -424,6 +424,9 @@
  "Directions": "الاتجاهات",
  "{n} miles": "{n} ميل",
  "{n} km": "{n} كم",
- "Distances are in a straight line. Mosques come from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors and some may be missing: [add your mosque](https://www.openstreetmap.org/fixthemap). Please check prayer times with the mosque before you travel. Your location is rounded and used only for this search; it is never sent to Knowlege.org.": "المسافات بخط مستقيم. بيانات المساجد من مساهمي [OpenStreetMap](https://www.openstreetmap.org/copyright) وقد ينقص بعضها: [أضف مسجدك](https://www.openstreetmap.org/fixthemap). يُرجى التأكد من أوقات الصلاة مع المسجد قبل الذهاب. يُقرَّب موقعك ويُستخدم لهذا البحث فقط، ولا يُرسل أبدًا إلى Knowlege.org.",
+ "Google map of mosques": "خريطة جوجل للمساجد",
+ "Mosques by distance": "المساجد حسب المسافة",
+ "This list can miss some mosques. The Google map above may show one closer to you.": "قد لا تشمل هذه القائمة بعض المساجد. وقد تُظهر خريطة Google أعلاه مسجدًا أقرب إليك.",
+ "The map is from Google Maps. The list comes from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, with distances in a straight line, and some mosques may be missing: [add your mosque](https://www.openstreetmap.org/fixthemap). Please check prayer times with the mosque before you travel. Your location is rounded and sent only to these two services for this search, never to Knowlege.org. [Privacy](/privacy)": "الخريطة من خرائط جوجل. والقائمة من مساهمي [OpenStreetMap](https://www.openstreetmap.org/copyright) بمسافات في خط مستقيم، وقد تنقصها بعض المساجد: [أضف مسجدك](https://www.openstreetmap.org/fixthemap). يُرجى التأكد من أوقات الصلاة مع المسجد قبل الذهاب. يُقرَّب موقعك ويُرسل إلى هاتين الخدمتين فقط لهذا البحث، ولا يُرسل أبدًا إلى Knowlege.org. [الخصوصية](/privacy)",
  "Mosques near you": "المساجد القريبة منك"
 }
