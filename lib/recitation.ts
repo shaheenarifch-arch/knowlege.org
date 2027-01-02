@@ -7,11 +7,11 @@ export type Reciter = { id: string; name: string; ar: string; path: string;
   /** Word-by-word timing files exist in public/quran-timing/<id>/. Without them the whole verse is highlighted. */
   words?: boolean };
 export const RECITERS: Reciter[] = [
-  { id: "husary", name: "Mahmoud Khalil al-Husary", ar: "محمود خليل الحصري", path: "64/ar.husary" },
-  { id: "alafasy", name: "Mishary Rashid Alafasy", ar: "مشاري راشد العفاسي", path: "64/ar.alafasy" },
-  { id: "minshawi", name: "Muhammad Siddiq al-Minshawi", ar: "محمد صديق المنشاوي", path: "128/ar.minshawi" },
-  { id: "sudais", name: "Abdurrahman as-Sudais", ar: "عبد الرحمن السديس", path: "64/ar.abdurrahmaansudais" },
-  { id: "abdulbasit", name: "Abdul Basit Abdus-Samad", ar: "عبد الباسط عبد الصمد", path: "64/ar.abdulbasitmurattal" },
+  { id: "husary", name: "Mahmoud Khalil al-Husary", ar: "محمود خليل الحصري", path: "64/ar.husary", words: true },
+  { id: "alafasy", name: "Mishary Rashid Alafasy", ar: "مشاري راشد العفاسي", path: "64/ar.alafasy", words: true },
+  { id: "minshawi", name: "Muhammad Siddiq al-Minshawi", ar: "محمد صديق المنشاوي", path: "128/ar.minshawi", words: true },
+  { id: "sudais", name: "Abdurrahman as-Sudais", ar: "عبد الرحمن السديس", path: "64/ar.abdurrahmaansudais", words: true },
+  { id: "abdulbasit", name: "Abdul Basit Abdus-Samad", ar: "عبد الباسط عبد الصمد", path: "64/ar.abdulbasitmurattal", words: true },
 ];
 /** verse: 1 to 6236, counted from the start of the Qur'an. Verse 1 is the Basmalah. */
 export const verseAudio = (r: Reciter, verse: number) => `https://cdn.islamic.network/quran/audio/${r.path}/${verse}.mp3`;
@@ -24,6 +24,9 @@ export function spanAt(spans: Span[], ms: number): number {
   while (lo <= hi) { const mid = (lo + hi) >> 1; if (spans[mid][2] <= ms) { at = mid; lo = mid + 1; } else hi = mid - 1; }
   return at;
 }
+
+/** False when the recording's length (seconds) cannot belong to this timing; the whole verse is then highlighted instead. */
+export const fits = (spans: Span[], length: number) => { const end = spans[spans.length - 1][3] / 1000; return !(length > 0) || (length > end - 0.3 && length < end + 5); };
 
 export const LISTEN_KEY = "knowlege.listen.v1";
 export type Listen = { reciter: string; speed: number; repeat: number; last?: { surah: number; n: number } };
